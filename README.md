@@ -29,6 +29,14 @@ Generic spam filters say "spam" or "not spam". They don't explain anything, they
 | **Learn** | A scam library (how each scam works, signs, what to do, tap-to-check examples) and a *Spot the scam* quiz. |
 | **Accessible** | Hindi interface, large-text mode, dark mode, phone-first layout, keyboard and screen-reader friendly (axe checks in CI). |
 
+## Screenshots
+
+| Scam explained | What to do | AI catches new wording |
+|---|---|---|
+| ![](docs/screenshots/02-result-phone.png) | ![](docs/screenshots/03-what-to-do-phone.png) | ![](docs/screenshots/07-ai-catches-hinglish-desktop.png) |
+| **Hindi + dark mode** | **Scam library** | **Measured accuracy** |
+| ![](docs/screenshots/12-hindi-dark-desktop.png) | ![](docs/screenshots/09-library-desktop.png) | ![](docs/screenshots/11-accuracy-desktop.png) |
+
 ## How the detection works
 
 ```
