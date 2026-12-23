@@ -1,4 +1,5 @@
-import { clearHistory, setSettings, useStore, useT, type Theme } from "../state/store";
+import { clearHistory, setSettings, useStore, useT } from "../state/store";
+import { ThemeGrid } from "../components/ThemePicker";
 import { navigate } from "../state/router";
 import { useAiStatus } from "../lib/ai";
 
@@ -20,15 +21,6 @@ export function SettingsPage() {
             </button>
           </div>
         </Row>
-        <Row label={t("Theme", "थीम")}>
-          <div className="seg">
-            {(["system", "light", "dark"] as Theme[]).map((th) => (
-              <button key={th} className={settings.theme === th ? "on" : ""} onClick={() => setSettings({ theme: th })}>
-                {th === "system" ? t("Auto", "ऑटो") : th === "light" ? t("Light", "लाइट") : t("Dark", "डार्क")}
-              </button>
-            ))}
-          </div>
-        </Row>
         <Toggle label={t("Large text", "बड़े अक्षर")} hint={t("Easier to read for parents and grandparents.", "माता-पिता और बुज़ुर्गों के लिए पढ़ना आसान।")} on={settings.bigText} set={(v) => setSettings({ bigText: v })} />
         <Toggle
           label={t("On-device AI", "डिवाइस पर AI")}
@@ -41,6 +33,9 @@ export function SettingsPage() {
         />
         <Toggle label={t("Keep history on this device", "इस डिवाइस पर इतिहास रखें")} hint={t("Saved only in this browser. Turning it off deletes it.", "केवल इस ब्राउज़र में। बंद करने पर मिट जाता है।")} on={settings.history} set={(v) => setSettings({ history: v })} />
       </div>
+
+      <h2>{t("Look", "रूप")}</h2>
+      <ThemeGrid />
 
       <h2>{t("Recent checks", "हाल की जाँच")}</h2>
       {history.length === 0 ? (

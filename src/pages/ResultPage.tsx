@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { ArrowLeft, Volume2, Square, ImageDown, Users, Phone, ExternalLink, Link2, UserRound, Sparkles, CheckCircle2 } from "lucide-react";
+import { ArrowLeft, SpeakerHigh as Volume2, Stop as Square, ImageSquare as ImageDown, UsersThree as Users, Phone, ArrowSquareOut as ExternalLink, LinkSimple as Link2, UserCircle as UserRound, Sparkle as Sparkles, CheckCircle as CheckCircle2 } from "@phosphor-icons/react";
+import { ScamIcon } from "../components/ScamIcon";
 import { SCAMS } from "../data/scams";
 import { useCheck } from "../state/check";
 import { useStore, useT } from "../state/store";
@@ -91,7 +92,7 @@ export function ResultPage() {
     <div className={`result-page v-${a.verdict}`} data-testid="result" key={id}>
       <header className="verdict-band">
         <button className="back" onClick={() => navigate("/")}>
-          <ArrowLeft size={18} aria-hidden="true" /> {t("Check another", "दूसरा जाँचें")}
+          <ArrowLeft size={20} weight="bold" aria-hidden="true" /> {t("Check another", "दूसरा जाँचें")}
         </button>
         <div className="verdict-row">
           <Stamp verdict={a.verdict} lang={settings.lang} />
@@ -106,7 +107,7 @@ export function ResultPage() {
         <p className="advice">{advice}</p>
         {info && (
           <p className="kind">
-            {t("Looks like", "प्रकार")}: <Link to={`/library/${info.type}`}>{hi ? info.nameHi : info.name}</Link>
+            <ScamIcon type={info.type} size={22} /> {t("Looks like", "प्रकार")}: <Link to={`/library/${info.type}`}>{hi ? info.nameHi : info.name}</Link>
           </p>
         )}
         <p className="ai-line">
@@ -172,7 +173,7 @@ export function ResultPage() {
             {lost === true && (
               <div className="urgent-call">
                 <a className="call" href="tel:1930">
-                  <Phone size={20} aria-hidden="true" /> {t("Call 1930 now", "अभी 1930 पर कॉल करें")}
+                  <Phone size={24} weight="fill" aria-hidden="true" /> {t("Call 1930 now", "अभी 1930 पर कॉल करें")}
                 </a>
                 <p>{t("The national cyber fraud helpline. The sooner you call, the better the chance the money can be stopped.", "राष्ट्रीय साइबर फ्रॉड हेल्पलाइन। जितनी जल्दी कॉल करेंगे, पैसा रुकने की संभावना उतनी ज़्यादा।")}</p>
               </div>
@@ -244,16 +245,16 @@ export function ResultPage() {
       <nav className="action-bar" aria-label={t("Actions", "कार्य")}>
         {canSpeak() && (
           <button onClick={readAloud} aria-pressed={speaking}>
-            {speaking ? <Square size={20} aria-hidden="true" /> : <Volume2 size={20} aria-hidden="true" />}
+            {speaking ? <Square size={24} aria-hidden="true" /> : <Volume2 size={24} aria-hidden="true" />}
             {speaking ? t("Stop", "रोकें") : t("Read aloud", "सुनें")}
           </button>
         )}
         <button onClick={sharePicture}>
-          <ImageDown size={20} aria-hidden="true" />
+          <ImageDown size={24} aria-hidden="true" />
           {t("Share as picture", "चित्र भेजें")}
         </button>
         <button onClick={warnFamily}>
-          <Users size={20} aria-hidden="true" />
+          <Users size={24} aria-hidden="true" />
           {t("Warn family", "परिवार को बताएँ")}
         </button>
       </nav>

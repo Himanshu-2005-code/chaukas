@@ -72,8 +72,8 @@ test("settings: dark mode, big text and history", async ({ page }) => {
   await page.getByRole("button", { name: /UPI refund/ }).click();
   await expect(page.getByTestId("verdict")).toBeVisible();
   await page.goto("/#/settings");
-  await page.getByRole("button", { name: "Dark" }).click();
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await page.getByRole("button", { name: /Raat/ }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "raat");
   await page.getByRole("switch", { name: /Large text/ }).check();
   await expect(page.locator("html")).toHaveClass(/big/);
   await expect(page.locator(".history li")).toHaveCount(1);
@@ -95,6 +95,16 @@ test("share-as-picture makes a PNG alert card", async ({ page }) => {
   expect((await download).suggestedFilename()).toBe("chaukas-scam-alert.png");
 });
 
+test("theme picker switches between all five looks", async ({ page }) => {
+  await page.goto("/");
+  for (const [name, id] of [["Akhbaar", "akhbaar"], ["Rangoli", "rangoli"], ["Neon", "neon"], ["Raat", "raat"], ["Stamp", "stamp"]]) {
+    await page.getByRole("button", { name: "Choose a look" }).click();
+    await page.getByRole("dialog").getByRole("button", { name: new RegExp("^" + name) }).click();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", id);
+    await page.keyboard.press("Escape");
+  }
+});
+
 test("why and family pages", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("link", { name: "Why Chaukas is different" }).click();
@@ -103,8 +113,11 @@ test("why and family pages", async ({ page }) => {
   await expect(page.getByRole("link", { name: "Send on WhatsApp" })).toHaveAttribute("href", /setup%3Dfamily/);
 });
 
-test("no serious accessibility problems on main pages", async ({ page }) => {
+test("no serious accessibility problems on main pages, in every theme", async ({ page }) => {
+  test.setTimeout(240_000);
+  for (const theme of ["stamp", "raat", "akhbaar", "rangoli", "neon"])
   for (const path of ["/", "result", "/#/library", "/#/quiz", "/#/help", "/#/settings", "/#/why", "/#/family"]) {
+    await page.addInitScript((th) => localStorage.setItem("chaukas.v1", JSON.stringify({ settings: { theme: th } })), theme);
     if (path === "result") {
       await page.goto("/");
       await page.getByRole("button", { name: /KYC link/ }).click();
@@ -113,6 +126,6 @@ test("no serious accessibility problems on main pages", async ({ page }) => {
     await page.waitForTimeout(700);
     const r = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze();
     const bad = r.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
-    expect(bad.map((v) => `${path}: ${v.id} ${v.nodes[0]?.target}`)).toEqual([]);
+    expect(bad.map((v) => `${theme} ${path}: ${v.id} ${v.nodes[0]?.target}`)).toEqual([]);
   }
 });

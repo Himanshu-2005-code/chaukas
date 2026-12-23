@@ -2,7 +2,7 @@ import { useSyncExternalStore } from "react";
 import type { Verdict } from "../engine/types";
 
 export type Lang = "en" | "hi";
-export type Theme = "system" | "light" | "dark";
+export type Theme = "auto" | "stamp" | "raat" | "akhbaar" | "rangoli" | "neon";
 
 export interface Settings {
   lang: Lang;
@@ -27,7 +27,7 @@ interface State {
   history: HistoryItem[];
 }
 const DEFAULTS: State = {
-  settings: { lang: "en", theme: "system", ai: true, bigText: false, history: true },
+  settings: { lang: "en", theme: "auto", ai: true, bigText: false, history: true },
   history: [],
 };
 
@@ -36,7 +36,11 @@ function load(): State {
     const raw = localStorage.getItem(KEY);
     if (!raw) return DEFAULTS;
     const parsed = JSON.parse(raw) as Partial<State>;
-    return { settings: { ...DEFAULTS.settings, ...parsed.settings }, history: parsed.history ?? [] };
+    const settings = { ...DEFAULTS.settings, ...parsed.settings };
+    // Older versions stored system / light / dark.
+    const old: Record<string, Theme> = { system: "auto", light: "stamp", dark: "raat" };
+    if (old[settings.theme as string]) settings.theme = old[settings.theme as string];
+    return { settings, history: parsed.history ?? [] };
   } catch {
     return DEFAULTS;
   }

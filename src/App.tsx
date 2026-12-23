@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { ShieldCheck, BookOpen, Target, LifeBuoy, Settings as Cog, Moon, Sun } from "lucide-react";
+import { IconContext, ShieldCheckered, BookOpenText, Target, Lifebuoy, DotsThreeCircle, Palette } from "@phosphor-icons/react";
+import { ThemePicker } from "./components/ThemePicker";
 import { Link, useRoute } from "./state/router";
 import { setSettings, useStore, useT } from "./state/store";
 import { setAiEnabled, useAiStatus } from "./lib/ai";
@@ -50,27 +51,33 @@ export default function App() {
   const ai = useAiStatus();
   const [intro, setIntro] = useState(shouldShowIntro);
   const [welcome, setWelcome] = useState(familyWelcome);
-  const dark = settings.theme === "dark" || (settings.theme === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
+  const [picker, setPicker] = useState(false);
+  const systemDark = matchMedia("(prefers-color-scheme: dark)").matches;
+  const skin = settings.theme === "auto" ? (systemDark ? "raat" : "stamp") : settings.theme;
+  const dark = skin === "raat" || skin === "neon";
 
   useEffect(() => setAiEnabled(settings.ai), [settings.ai]);
   useEffect(() => {
     const root = document.documentElement;
-    root.dataset.theme = dark ? "dark" : "light";
+    root.dataset.theme = skin;
+    root.classList.toggle("is-dark", dark);
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", getComputedStyle(root).getPropertyValue("--paper").trim() || "#eef1f6");
     root.classList.toggle("big", settings.bigText);
     root.lang = settings.lang;
-  }, [dark, settings.bigText, settings.lang]);
+  }, [skin, dark, settings.bigText, settings.lang]);
 
   const page = parts[0] ?? "";
   const nav = [
-    { to: "/", id: "", Icon: ShieldCheck, label: t("Check", "जाँचें") },
-    { to: "/library", id: "library", Icon: BookOpen, label: t("Learn", "सीखें") },
+    { to: "/", id: "", Icon: ShieldCheckered, label: t("Check", "जाँचें") },
+    { to: "/library", id: "library", Icon: BookOpenText, label: t("Learn", "सीखें") },
     { to: "/quiz", id: "quiz", Icon: Target, label: t("Quiz", "क्विज़") },
-    { to: "/help", id: "help", Icon: LifeBuoy, label: t("Help", "मदद") },
-    { to: "/settings", id: "settings", Icon: Cog, label: t("More", "और") },
+    { to: "/help", id: "help", Icon: Lifebuoy, label: t("Help", "मदद") },
+    { to: "/settings", id: "settings", Icon: DotsThreeCircle, label: t("More", "और") },
   ];
 
   return (
-    <>
+    <IconContext.Provider value={{ weight: "duotone" }}>
+      {picker && <ThemePicker onClose={() => setPicker(false)} />}
       {intro && (
         <Intro
           lang={settings.lang}
@@ -100,8 +107,8 @@ export default function App() {
             <button className="pill-btn" onClick={() => setSettings({ lang: settings.lang === "en" ? "hi" : "en" })} title="Switch language">
               {settings.lang === "en" ? "हिन्दी" : "English"}
             </button>
-            <button className="pill-btn round" aria-label={t("Switch theme", "थीम बदलें")} onClick={() => setSettings({ theme: dark ? "light" : "dark" })}>
-              {dark ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}
+            <button className="pill-btn round" aria-label={t("Choose a look", "रूप चुनें")} onClick={() => setPicker(true)}>
+              <Palette size={20} weight="duotone" aria-hidden="true" />
             </button>
           </div>
         </header>
@@ -144,12 +151,12 @@ export default function App() {
         <nav className="tabs" aria-label="Main">
           {nav.map(({ to, id, Icon, label }) => (
             <Link key={id} to={to} className={page === id ? "on" : ""} aria-current={page === id ? "page" : undefined}>
-              <Icon size={22} strokeWidth={page === id ? 2.4 : 1.8} aria-hidden="true" />
+              <Icon size={26} weight={page === id ? "fill" : "duotone"} aria-hidden="true" />
               {label}
             </Link>
           ))}
         </nav>
       )}
-    </>
+    </IconContext.Provider>
   );
 }

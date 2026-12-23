@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Camera, ClipboardPaste, Lock, Languages, WifiOff, UserRound, ShieldCheck } from "lucide-react";
+import { Camera, ClipboardText as ClipboardPaste, LockKey as Lock, Translate as Languages, WifiSlash as WifiOff, UserCircle as UserRound, ShieldCheckered as ShieldCheck } from "@phosphor-icons/react";
 import { runCheck } from "../state/check";
 import { useAiStatus } from "../lib/ai";
 import { useStore, useT } from "../state/store";
@@ -114,16 +114,16 @@ export function CheckPage() {
         )}
         <div className="composer-bar">
           <button type="button" className="icon-btn" onClick={() => setShowSender((v) => !v)} aria-expanded={showSender}>
-            <UserRound size={20} aria-hidden="true" />
+            <UserRound size={24} aria-hidden="true" />
             <span>{t("Sender", "भेजने वाला")}</span>
           </button>
           <label className="icon-btn">
-            <Camera size={20} aria-hidden="true" />
+            <Camera size={24} aria-hidden="true" />
             <span>{t("Screenshot", "स्क्रीनशॉट")}</span>
             <input type="file" accept="image/*" hidden onChange={(e) => e.target.files?.[0] && onImage(e.target.files[0])} />
           </label>
           <button className="go" type="submit">
-            {text.trim() ? <ShieldCheck size={20} aria-hidden="true" /> : <ClipboardPaste size={20} aria-hidden="true" />}
+            {text.trim() ? <ShieldCheck size={24} weight="fill" aria-hidden="true" /> : <ClipboardPaste size={24} weight="fill" aria-hidden="true" />}
             {text.trim() ? t("Check message", "संदेश जाँचें") : t("Paste & check", "पेस्ट करके जाँचें")}
           </button>
         </div>
@@ -150,13 +150,13 @@ export function CheckPage() {
 
       <ul className="proof">
         <li>
-          <Lock size={18} aria-hidden="true" /> {t("Checked on your phone. The message is never uploaded.", "आपके फ़ोन पर जाँच। संदेश कभी अपलोड नहीं होता।")}
+          <Lock size={22} aria-hidden="true" /> {t("Checked on your phone. The message is never uploaded.", "आपके फ़ोन पर जाँच। संदेश कभी अपलोड नहीं होता।")}
         </li>
         <li>
-          <Languages size={18} aria-hidden="true" /> {t("Understands English, Hindi and Hinglish.", "English, हिन्दी और Hinglish समझता है।")}
+          <Languages size={22} aria-hidden="true" /> {t("Understands English, Hindi and Hinglish.", "English, हिन्दी और Hinglish समझता है।")}
         </li>
         <li>
-          <WifiOff size={18} aria-hidden="true" /> {t("Free, no sign-up, works offline.", "मुफ़्त, बिना साइन-अप, ऑफ़लाइन भी।")}
+          <WifiOff size={22} aria-hidden="true" /> {t("Free, no sign-up, works offline.", "मुफ़्त, बिना साइन-अप, ऑफ़लाइन भी।")}
         </li>
       </ul>
       <p className="more-links">

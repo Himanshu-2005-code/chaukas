@@ -8,6 +8,17 @@
 
 ---
 
+### Five looks
+
+Pick a look from the palette button. Each changes colour, type, corner shape and texture, not just the accent:
+
+| Stamp | Raat | Akhbaar | Rangoli | Neon |
+|---|---|---|---|---|
+| ![](docs/screenshots/17-theme-stamp.png) | ![](docs/screenshots/17-theme-raat.png) | ![](docs/screenshots/17-theme-akhbaar.png) | ![](docs/screenshots/17-theme-rangoli.png) | ![](docs/screenshots/17-theme-neon.png) |
+| Inked office stamps (default) | The same stamps at night | Newspaper: Martel serif, sharp rules, highest contrast for older eyes | Festival colours, Baloo 2, rounded | Mumbai at midnight, glowing signs |
+
+Every theme passes automated accessibility (contrast) checks on every screen.
+
 ## Why Chaukas, when scam checkers already exist?
 
 Truecaller's Scam Checker (launched in India in September 2026), Norton Genie and Bitdefender Scamio check messages against their cloud databases and AI. They're useful, especially for looking up a known number. Chaukas is built for a different job:

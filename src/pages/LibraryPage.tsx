@@ -1,6 +1,7 @@
 import { SCAMS } from "../data/scams";
 import { Link, navigate } from "../state/router";
 import { useStore, useT } from "../state/store";
+import { ScamIcon } from "../components/ScamIcon";
 
 export function LibraryPage({ type }: { type?: string }) {
   const t = useT();
@@ -13,7 +14,7 @@ export function LibraryPage({ type }: { type?: string }) {
           ← {t("All scams", "सभी ठगी")}
         </Link>
         <h1>
-          {one.icon} {hi ? one.nameHi : one.name}
+          <ScamIcon type={one.type} size={40} /> {hi ? one.nameHi : one.name}
         </h1>
         <p className="lead">{one.how}</p>
         <div className="two">
@@ -55,8 +56,8 @@ export function LibraryPage({ type }: { type?: string }) {
       <div className="grid">
         {SCAMS.map((s) => (
           <Link key={s.type} to={`/library/${s.type}`} className="card tile">
-            <span className="tile-icon" aria-hidden="true">
-              {s.icon}
+            <span className="tile-icon">
+              <ScamIcon type={s.type} size={34} />
             </span>
             <strong>{hi ? s.nameHi : s.name}</strong>
             <span className="muted">{s.signs[0]}</span>
