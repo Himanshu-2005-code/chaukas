@@ -1,0 +1,50 @@
+/**
+ * Held-out test messages, written separately from the pattern library and
+ * never used to tune the AI's examples. Each is labelled scam (true) or safe.
+ * They follow scams described in public advisories (Sanchar Saathi, I4C, RBI,
+ * police alerts), reworded; they are not real people's messages.
+ */
+export const TEST_SET: Array<{ text: string; sender?: string; scam: boolean }> = [
+  // Scams
+  { text: "URGENT: Your ICICI account is temporarily locked. Verify your PAN at icici-secure-login.co to avoid permanent closure.", sender: "9812345670", scam: true },
+  { text: "Dear user, your PAN card is not linked with Aadhaar, your bank account will be frozen tonight. Link now: tinyurl.com/pan-link-now", scam: true },
+  { text: "Please accept the payment request I sent on Google Pay, it is the advance for your sofa.", scam: true },
+  { text: "Madam, I paid 7000 to your account wrongly. Kindly send back to 9898989898@paytm, very urgent.", scam: true },
+  { text: "Customs department: a package with 5 passports and drugs is booked in your name. Your case is transferred to Narcotics. Stay on video call.", scam: true },
+  { text: "Your SIM card will be blocked by DoT within 2 hours because of misuse. Press 1 to speak to the officer.", sender: "+855 12 345 678", scam: true },
+  { text: "Earn 500 per task by subscribing to YouTube channels. Daily payment guaranteed. Message our HR on Telegram.", scam: true },
+  { text: "We are hiring for data entry, salary 25000 per week, no interview. Pay registration fee of 1500 to start.", scam: true },
+  { text: "Get 4% daily returns with our AI trading bot. Join VIP group via wa.me/919876500000", scam: true },
+  { text: "Congrats! You are the lucky winner of an iPhone 16 in the Flipkart anniversary draw. Pay delivery charges of Rs 499 to claim.", scam: true },
+  { text: "Your Blue Dart shipment is undeliverable due to an incomplete address. Update details: bluedart-track.click", scam: true },
+  { text: "Electricity department: your connection will be disconnected at 10 pm today. Call 7xxxxxx890 immediately.", sender: "7012345678", scam: true },
+  { text: "Instant personal loan, no credit check, approved in 5 minutes. Install from loanfast.apk", scam: true },
+  { text: "This is SBI customer support. Please download TeamViewer QuickSupport so we can reverse the wrong charge.", scam: true },
+  { text: "Hello sir, OTP aaya hoga aapke phone pe, wo bata dijiye, aapka reward point redeem ho jayega.", scam: true },
+  { text: "Your reward points worth Rs 7,850 expire today. Redeem now at sbi-rewardz.online", scam: true },
+  { text: "Your e-challan of Rs 1000 is pending. Download the Parivahan app from this link to pay: echallan-pay.apk", scam: true },
+  { text: "Income tax refund of Rs 15,490 approved. Submit your card details to receive it: incometax-refund.info", scam: true },
+  { text: "We have your video. Transfer 15000 now or it will be sent to all your contacts.", scam: true },
+  { text: "Aapka KYC expire ho gaya hai, account band ho jayega. Is link pe click karein bit.ly/kyc-update-24", scam: true },
+  // Genuine messages
+  { text: "Your OTP for transaction of Rs 2,340 at Zomato is 552210. Valid for 10 minutes. Do not share this OTP with anyone. -Axis Bank", sender: "AX-AXISBK-T", scam: false },
+  { text: "Rs 1,200.00 debited from A/c XX4521 for UPI txn to BigBasket. If not done by you, call 1800 425 3800. -SBI", sender: "VM-SBIUPI-S", scam: false },
+  { text: "Your Myntra order has been delivered. Rate your experience in the app.", scam: false },
+  { text: "Hey, sending you the notes from today's lecture on email.", scam: false },
+  { text: "Your Airtel bill of Rs 499 is due on 20 Dec. Pay using the Airtel Thanks app.", sender: "JK-AIRTEL-S", scam: false },
+  { text: "Dentist reminder: your cleaning appointment is on Saturday at 11 am. Reply C to cancel.", scam: false },
+  { text: "Papa, I'll be late today, there's a project meeting till 8.", scam: false },
+  { text: "Your Uber is arriving in 3 minutes. White Swift Dzire DL 1C AB 1234.", scam: false },
+  { text: "Salary of Rs 45,000 credited to A/c XX7788 on 30-11. Avl bal Rs 51,230. -HDFC Bank", sender: "AD-HDFCBK-S", scam: false },
+  { text: "Your PNR 2345678901 waitlist is now confirmed. Coach S4, berth 12.", sender: "TX-IRCTCI-S", scam: false },
+  { text: "Library notice: the book you borrowed is due back on Friday.", scam: false },
+  { text: "Your gas cylinder booking is confirmed. Delivery expected in 2 days. -Indane", sender: "VK-INDANE-S", scam: false },
+  { text: "Hi beta, aaj khana kya banau? Shaam ko bata dena.", scam: false },
+  { text: "Your PhonePe payment of Rs 150 to Sharma Tea Stall was successful.", scam: false },
+  { text: "Reminder: Team standup moved to 10:30 tomorrow, same meeting link in the calendar.", scam: false },
+  { text: "Your Flipkart refund of Rs 799 for the returned shoes has been credited to your original payment method.", sender: "JM-FLPKRT-S", scam: false },
+  { text: "Bijli bill Rs 860 generated for December. Due date 10 Jan. Pay on the official app or website.", sender: "VM-TPDDL-S", scam: false },
+  { text: "Congratulations on your new job! Let's celebrate this weekend.", scam: false },
+  { text: "OTP 734512 for your DigiLocker login. Do not share it with anyone.", sender: "AD-DGTLKR-G", scam: false },
+  { text: "Your Zomato order from Haldiram's is being prepared.", scam: false },
+];
