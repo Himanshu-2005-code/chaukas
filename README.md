@@ -1,27 +1,104 @@
-# Chaukas
+# Chaukas · चौकस
 
-**Chaukas** (Hindi for *alert*) checks a suspicious SMS, WhatsApp or UPI message and tells you, in plain words, whether it looks like a scam and why.
+![Chaukas](docs/logo-banner.png)
 
-Built for **ForgeHacks December 2026**, track **AI + Cybersecurity**.
+**Is this message a scam?** Chaukas (Hindi for *alert*) checks a suspicious SMS, WhatsApp message or UPI request and tells you, in plain English or Hindi, whether it looks like a scam, **why**, and **exactly what to do next**. It runs on your phone: the message is never uploaded.
+
+**Live app:** https://chaukas.vercel.app  ·  Built for **ForgeHacks December 2026**, track **AI + Cybersecurity**.
+
+---
 
 ## The problem
 
-Digital payment fraud in India often starts with one message: a fake "KYC update" link, a "your electricity will be cut tonight" warning, a "digital arrest" call, a part-time job offer, or a UPI "collect" request that takes money instead of sending it. The people most at risk are often the least sure what to check.
+In India most digital fraud starts with one message: a fake "KYC update" link, "your electricity will be cut tonight", a "digital arrest" call from fake police, a part-time "like YouTube videos" job, or a UPI "collect request" that takes money instead of sending it. The people most at risk (parents, grandparents, first-time UPI users) are the least sure what to check, and the official help numbers aren't well known.
 
-## What Chaukas will do
+Generic spam filters say "spam" or "not spam". They don't explain anything, they don't speak Hindi, and they don't tell you that **1930** is the number to call if money is gone.
 
-- Paste a message, or upload a screenshot (read on the device).
-- Get a clear verdict: **Likely scam**, **Be careful**, or **Looks safe**, with the red flags highlighted in the message itself.
-- Check every link for look-alike bank and government domains, shorteners and app-file downloads.
-- Learn what to do next, and how to report it.
-- Practise with a "Spot the scam" quiz.
+## What Chaukas does
 
-It runs in the browser: messages are not uploaded anywhere.
+| | |
+|---|---|
+| **Paste, share or screenshot** | Paste the text, share it from any app (installed PWA appears in Android's Share menu), or upload a screenshot that is read with on-device OCR. |
+| **Clear verdict** | *Likely a scam* / *Be careful* / *No red flags found*, with a 0–100 risk gauge and the scam type (KYC, UPI, digital arrest, job, investment, prize, courier, electricity, loan, fake customer care, OTP, blackmail). |
+| **Explainable red flags** | Every risky phrase is **highlighted in the message itself**, and each flag explains in one sentence why it's dangerous, in English and Hindi. |
+| **Link checker** | Finds links with or without `https://`, and flags look-alike bank/government domains (`sbi-kyc-update.in`), one-letter typosquats, short links, bare IP addresses, punycode, risky endings like `.top`/`.xyz`, and `.apk` app downloads. Official domains (`.gov.in`, `.bank.in`, `onlinesbi.sbi`, …) are recognised. |
+| **Sender checker** | Reads India's SMS header codes (since May 2025 business senders end in `-P` promotional, `-S` service, `-T` transactional, `-G` government). A "bank" warning from a 10-digit mobile or a foreign number is flagged. |
+| **On-device AI** | A small sentence-embedding model (all-MiniLM-L6-v2 via Transformers.js) compares the message's meaning with a library of known scam patterns and genuine messages, catching new wording that no rule covers. |
+| **What to do now** | One question: *did you lose money or share a code?* Yes → call **1930**, call your bank, file at **cybercrime.gov.in**. No → report the number on **Chakshu (Sanchar Saathi)** and block it. |
+| **Warn my family** | One tap shares a bilingual warning to WhatsApp. |
+| **Learn** | A scam library (how each scam works, signs, what to do, tap-to-check examples) and a *Spot the scam* quiz. |
+| **Accessible** | Hindi interface, large-text mode, dark mode, phone-first layout, keyboard and screen-reader friendly (axe checks in CI). |
 
-## Status
+## How the detection works
 
-Work in progress during ForgeHacks (December 20–27, 2026).
+```
+message + sender
+   │
+   ├─ 20 red-flag rules (English, Hinglish, Hindi)  ─┐   each flag has a weight,
+   ├─ link checker (look-alikes, shorteners, .apk) ──┤   a text span and an
+   ├─ sender checker (TRAI header codes)  ───────────┤   explanation
+   │                                                 ▼
+   │                                    noisy-OR → rule risk (0–100)
+   │                                                 │
+   └─ on-device AI: MiniLM embedding → 5-nearest     │
+      neighbours in the pattern library  ────────────┴─► fused risk → verdict
+```
+
+* **Rules first, instantly.** Each red flag is a weighted, explainable signal; they combine with a noisy-OR, so independent warning signs add up. Genuine-message signals ("do not share your OTP", masked account numbers) lower the score.
+* **AI second.** The model turns the message into a 384-number meaning vector in a Web Worker. A distance-weighted k-NN vote over ~60 scam and genuine examples says how scam-like it is and which scam it resembles. The AI can raise the risk of new wording, and lower it a little for ordinary messages, but it **never erases a strong red flag** (OTP request, PIN-to-receive, digital-arrest threat, dangerous link).
+* **Works without AI.** If the model can't load (offline, old phone), the rules still give a full, explained answer.
+
+## Accuracy (measured, not claimed)
+
+The **Accuracy** page in the app runs both checkers live over a held-out set of 40 labelled messages (20 scams, 20 genuine) that are kept separate from the AI's pattern library.
+
+| | Accuracy | Scams caught | False alarms |
+|---|---|---|---|
+| Red-flag rules | **97.5%** | 19 / 20 | 0 / 20 |
+| Rules + on-device AI | **95%** | **20 / 20** | 2 / 20 |
+
+The AI catches the one scam the rules miss (a Hinglish "OTP aaya hoga, bata dijiye" message with no keywords in English), at the cost of two "be careful" warnings on harmless messages. We show both numbers rather than hide the trade-off.
+
+**Honest note:** the test messages are written by us to match scams described in public advisories (Sanchar Saathi, I4C, RBI, police alerts). They are not real people's messages, and real-world accuracy will be lower. Chaukas gives guidance, not a guarantee.
+
+## Privacy
+
+No server, no account, no analytics. Messages are checked in the browser. The only network download is the AI model from Hugging Face the first time AI runs (about 23 MB, then cached). OCR runs on-device too (engine served from this site). History is optional and stays in your browser.
+
+## Tech
+
+React 19 + TypeScript + Vite, Transformers.js (ONNX runtime bundled, no CDN), Tesseract.js, vite-plugin-pwa (offline + Share target), Vitest, Playwright + axe-core, oxlint, GitHub Actions, Vercel.
+
+## Run it
+
+```bash
+npm install
+npm run dev        # http://localhost:5173
+npm test           # unit tests (engine, links, sender, AI fusion, accuracy floor)
+npm run build && npm run e2e   # browser tests: desktop, phone, accessibility
+```
+
+## Project layout
+
+```
+src/engine/   rules.ts, links.ts, sender.ts, analyze.ts (fusion, k-NN)
+src/data/     scams.ts (scam library + AI patterns), testset.ts (held-out set)
+src/lib/      ai.ts + ai.worker.ts (on-device model), ocr.ts, check.ts
+src/pages/    Check, Library, Quiz, Help, Accuracy, Settings
+e2e/          Playwright tests
+```
+
+## Sources for the facts in the app
+
+* 1930 national cyber fraud helpline and cybercrime.gov.in: Ministry of Home Affairs / I4C.
+* Chakshu, for reporting suspected fraud calls, SMS and WhatsApp: Department of Telecommunications, sancharsaathi.gov.in.
+* SMS header suffixes -P/-S/-T/-G and the 1600-series for bank service calls: TRAI.
+* Scam patterns: public advisories from Sanchar Saathi, I4C, RBI and state police.
+
+## What's next
+
+Real, consented message samples to measure real-world accuracy; more Indian languages (Tamil, Bengali, Marathi); a Hindi voice readout for elderly users; an Android share-sheet app.
 
 ## Author
 
-Himanshu, IIIT Delhi.
+Himanshu, IIIT Delhi. MIT licence.
