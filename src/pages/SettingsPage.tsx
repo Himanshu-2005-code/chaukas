@@ -65,7 +65,7 @@ export function SettingsPage() {
       )}
       <h2>{t("Privacy", "गोपनीयता")}</h2>
       <p>{t("Messages are checked in your browser. Chaukas has no server, no account and no tracking. The only download is the AI model, from Hugging Face, the first time AI runs.", "संदेश आपके ब्राउज़र में ही जाँचे जाते हैं। कोई सर्वर, खाता या ट्रैकिंग नहीं। केवल AI मॉडल पहली बार Hugging Face से डाउनलोड होता है।")}</p>
-      <button className="btn ghost" onClick={() => (localStorage.removeItem("chaukas.introAt"), navigate("/"), location.reload())}>
+      <button className="btn ghost" onClick={() => (sessionStorage.removeItem("chaukas.introSeen"), navigate("/"), location.reload())}>
         {t("Replay the opening animation", "शुरुआती एनिमेशन फिर देखें")}
       </button>
     </div>

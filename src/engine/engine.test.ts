@@ -5,7 +5,7 @@ import { checkSender } from "./sender";
 import { findFlags } from "./rules";
 import { TEST_SET } from "../data/testset";
 import { SAFE_EXAMPLES, SCAMS } from "../data/scams";
-import { buildWarning } from "../components/Result";
+import { buildWarning } from "../components/warning";
 
 const ids = (t: string) => findFlags(t).map((f) => f.id);
 

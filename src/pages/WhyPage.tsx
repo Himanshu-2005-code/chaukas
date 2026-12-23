@@ -1,20 +1,12 @@
-import { useState } from "react";
 import { useT } from "../state/store";
 import { Link } from "../state/router";
 
-const SITE = "https://chaukas-scam-checker.vercel.app";
-
 /** Why use Chaukas: the stakes, what makes it different, and the family set-up link. */
-export function WhyChaukas() {
+export function WhyPage() {
   const t = useT();
-  const [copied, setCopied] = useState(false);
-  const familyLink = `${SITE}/?setup=family`;
-  const invite = t(
-    `I set up Chaukas for you. If any SMS or WhatsApp message asks for OTP, KYC, money or says "police", paste it here first. It's in Hindi with big text: ${familyLink}`,
-    `मैंने आपके लिए चौकस सेट किया है। कोई SMS या WhatsApp OTP, KYC, पैसे या "पुलिस" की बात करे, तो पहले यहाँ पेस्ट करके जाँचें। यह हिन्दी में, बड़े अक्षरों में है: ${familyLink}`,
-  );
   return (
-    <section className="why">
+    <section className="page why">
+      <h1>{t("Why Chaukas is different", "चौकस अलग क्यों है")}</h1>
       <div className="stat-band">
         <div>
           <strong>₹19,800+ {t("crore", "करोड़")}</strong>
@@ -27,7 +19,7 @@ export function WhyChaukas() {
         <small>{t("Source: I4C, Ministry of Home Affairs (National Cyber Crime Reporting Portal data)", "स्रोत: I4C, गृह मंत्रालय")}</small>
       </div>
 
-      <h2>{t("Why Chaukas, not just another scam checker?", "बाकी स्कैम चेकर क्यों नहीं, चौकस क्यों?")}</h2>
+      <h2>{t("Four things other checkers don't do", "चार बातें जो दूसरे चेकर नहीं करते")}</h2>
       <div className="pillars">
         <div className="pillar">
           <span aria-hidden="true">🔒</span>
@@ -80,29 +72,6 @@ export function WhyChaukas() {
       <p className="muted small">
         {t("Apps with large report databases (like caller-ID apps) are great for checking a known number. Use Chaukas for the message itself, especially when it holds private details.", "बड़े रिपोर्ट डेटाबेस वाले ऐप किसी जाने-पहचाने नंबर की जाँच के लिए अच्छे हैं। संदेश की जाँच के लिए, ख़ासकर जब उसमें निजी जानकारी हो, चौकस का इस्तेमाल करें।")}
       </p>
-
-      <div className="card family">
-        <h2>👨‍👩‍👧 {t("Protect your parents in 10 seconds", "10 सेकंड में माता-पिता को सुरक्षित करें")}</h2>
-        <p>{t("Send them this link. It opens Chaukas in Hindi with big text, ready to paste a message.", "उन्हें यह लिंक भेजें। चौकस हिन्दी और बड़े अक्षरों में खुलेगा।")}</p>
-        <div className="row">
-          <a className="btn primary" href={`https://wa.me/?text=${encodeURIComponent(invite)}`} target="_blank" rel="noreferrer">
-            {t("Send on WhatsApp", "WhatsApp पर भेजें")}
-          </a>
-          <button
-            className="btn"
-            onClick={async () => {
-              try {
-                await navigator.clipboard.writeText(familyLink);
-                setCopied(true);
-              } catch {
-                /* ignore */
-              }
-            }}
-          >
-            {copied ? t("Link copied ✓", "लिंक कॉपी हुआ ✓") : t("Copy link", "लिंक कॉपी करें")}
-          </button>
-        </div>
-      </div>
 
       <div className="cta-row">
         <Link to="/quiz" className="card cta">

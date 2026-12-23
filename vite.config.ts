@@ -14,8 +14,8 @@ export default defineConfig({
         name: "Chaukas — scam checker",
         short_name: "Chaukas",
         description: "Check SMS, WhatsApp and UPI messages for scams. Runs on your phone.",
-        theme_color: "#E8590C",
-        background_color: "#fbf7f2",
+        theme_color: "#3D3BBF",
+        background_color: "#eef1f6",
         display: "standalone",
         start_url: "/",
         icons: [

@@ -7,10 +7,22 @@ function currentPath(): string {
   return h.slice(1);
 }
 
+/** Change screen, with a native cross-fade where the browser supports View Transitions. */
 export function navigate(path: string) {
   if (currentPath() === path) return;
-  location.hash = path;
-  window.scrollTo({ top: 0 });
+  const go = () => {
+    location.hash = path;
+    window.scrollTo({ top: 0 });
+  };
+  const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown };
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (doc.startViewTransition && !reduce) {
+    doc.startViewTransition(() => {
+      go();
+      // Let React render the new route inside the transition.
+      return new Promise((r) => setTimeout(r, 30));
+    });
+  } else go();
 }
 
 export function useRoute(): { path: string; parts: string[]; query: URLSearchParams } {

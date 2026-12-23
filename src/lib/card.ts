@@ -15,7 +15,7 @@ export async function drawCard(a: Analysis, message: string, typeName: string | 
   const color = { scam: "#c92a2a", careful: "#b35c00", safe: "#237032" }[a.verdict];
   const font = (w: number, s: number) => `${w} ${s}px "Noto Sans Devanagari", "Noto Sans", system-ui, sans-serif`;
 
-  g.fillStyle = "#1b1f3b";
+  g.fillStyle = "#14213d";
   g.fillRect(0, 0, W, H);
   // Header band
   g.fillStyle = color;
@@ -40,13 +40,13 @@ export async function drawCard(a: Analysis, message: string, typeName: string | 
   const bh = bubbleLines.length * 50 + 60;
   roundRect(g, 70, y, W - 140, bh, 28);
   g.fill();
-  g.fillStyle = "#1b1f3b";
+  g.fillStyle = "#14213d";
   g.font = font(400, 36);
   bubbleLines.forEach((l, i) => g.fillText(l, 110, y + 70 + i * 50));
   y += bh + 70;
 
   // Red flags
-  g.fillStyle = "#ffb38a";
+  g.fillStyle = "#b9bdff";
   g.font = font(800, 40);
   g.fillText(hi ? "संकेत:" : "Red flags:", 70, y);
   y += 60;
@@ -62,7 +62,7 @@ export async function drawCard(a: Analysis, message: string, typeName: string | 
   }
 
   // Footer
-  g.fillStyle = "#e8590c";
+  g.fillStyle = "#3d3bbf";
   g.fillRect(0, H - 210, W, 210);
   g.fillStyle = "#fff";
   const foot = hi ? "OTP/PIN कभी न बताएँ · पैसे गए? 1930" : "Never share OTP/PIN · Money lost? Call 1930";
