@@ -131,11 +131,26 @@ export function fuse(base: Analysis, vote: ReturnType<typeof semanticVote>): Ana
   const strongest = base.flags[0]?.weight ?? 0;
   if (strongest < 0.7) p *= 1 - 0.45 * aiSafe;
   const risk = Math.round(Math.min(1, Math.max(0, p)) * 100);
+  const flags = [...base.flags];
+  // When the AI, not a rule, raised the alarm, say so as a red flag the user can read.
+  if (verdictFor(risk) !== "safe" && aiScam >= 0.3 && !base.flags.some((f) => f.weight >= 0.45)) {
+    flags.push({
+      id: "ai-similar",
+      weight: Math.round(aiScam * 100) / 100,
+      title: "Reads like known scam messages",
+      titleHi: "जानी-पहचानी ठगी वाले संदेशों जैसा लगता है",
+      why: `The on-device AI found it ${Math.round(vote.similarity * 100)}% similar in meaning to: “${vote.example}” Treat it with care even though no single keyword gave it away.`,
+      whyHi: `AI को यह इस ठगी संदेश से ${Math.round(vote.similarity * 100)}% मिलता लगा: “${vote.example}” कोई साफ़ शब्द न होने पर भी सावधान रहें।`,
+      spans: [],
+    });
+  }
   return {
     ...base,
+    flags,
     risk,
     verdict: verdictFor(risk),
-    type: base.type ?? vote.type,
+    // Only name a scam type from the AI when it is confident.
+    type: base.type ?? (aiScam >= 0.45 ? vote.type : null),
     semantic: { type: vote.type ?? "safe", similarity: vote.similarity, example: vote.example },
   };
 }

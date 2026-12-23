@@ -4,7 +4,7 @@
 
 **Is this message a scam?** Chaukas (Hindi for *alert*) checks a suspicious SMS, WhatsApp message or UPI request and tells you, in plain English or Hindi, whether it looks like a scam, **why**, and **exactly what to do next**. It runs on your phone: the message is never uploaded.
 
-**Live app:** https://chaukas.vercel.app  ·  Built for **ForgeHacks December 2026**, track **AI + Cybersecurity**.
+**Live app:** https://chaukas-scam-checker.vercel.app  ·  Built for **ForgeHacks December 2026**, track **AI + Cybersecurity**.
 
 ---
 
