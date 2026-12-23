@@ -2,11 +2,27 @@
 
 ![Chaukas](docs/logo-banner.png)
 
-**Is this message a scam?** Chaukas (Hindi for *alert*) checks a suspicious SMS, WhatsApp message or UPI request and tells you, in plain English or Hindi, whether it looks like a scam, **why**, and **exactly what to do next**. It runs on your phone: the message is never uploaded.
+**Scam hai ya sach?** India lost over ₹19,800 crore to cyber fraud in 2025 (I4C, NCRP data), and it usually starts with one message. Chaukas (Hindi for *alert*) checks a suspicious SMS, WhatsApp message or UPI request and tells you, in plain English or Hindi, whether it looks like a scam, **why**, and **exactly what to do next**. It runs on your phone: the message is never uploaded.
 
 **Live app:** https://chaukas-scam-checker.vercel.app  ·  Built for **ForgeHacks December 2026**, track **AI + Cybersecurity**.
 
 ---
+
+## Why Chaukas, when scam checkers already exist?
+
+Truecaller's Scam Checker (launched in India in September 2026), Norton Genie and Bitdefender Scamio check messages against their cloud databases and AI. They're useful, especially for looking up a known number. Chaukas is built for a different job:
+
+| | Chaukas | Typical cloud scam checkers |
+|---|---|---|
+| Your message (often with your OTP, account number, name) | **Stays on your phone**: the AI runs in the browser | Sent to the company's servers |
+| Answer | **Fake words highlighted and explained**, so you learn to spot it | Mostly a score, label or short verdict |
+| Language | **English, Hindi and Hinglish**, full Hindi interface | Mostly English |
+| Next step | **1930 / cybercrime.gov.in if money is lost, Chakshu if not** | General tips |
+| For elders | **Read-aloud, big text, a one-tap "Protect your parents" link** | — |
+| Sharing | **Red-flag picture card** for the family WhatsApp group | Text or nothing |
+| Needs | Nothing: no account, works offline after first visit | Internet, sometimes an app or account |
+
+Chaukas complements number-lookup tools: use them for the caller, use Chaukas for the message.
 
 ## The problem
 
@@ -26,6 +42,9 @@ Generic spam filters say "spam" or "not spam". They don't explain anything, they
 | **On-device AI** | A small sentence-embedding model (all-MiniLM-L6-v2 via Transformers.js) compares the message's meaning with a library of known scam patterns and genuine messages, catching new wording that no rule covers. |
 | **What to do now** | One question: *did you lose money or share a code?* Yes → call **1930**, call your bank, file at **cybercrime.gov.in**. No → report the number on **Chakshu (Sanchar Saathi)** and block it. |
 | **Warn my family** | One tap shares a bilingual warning to WhatsApp. |
+| **Read aloud** | One tap reads the verdict and the red flags aloud in Hindi or English, using the phone's own voices. |
+| **Share as picture** | Makes a "SCAM ALERT" image card with the message and red flags, sized for WhatsApp, to forward to the family group. |
+| **Protect your parents** | Send a link that opens Chaukas in Hindi with big text and a welcome note, so a parent can check messages alone. |
 | **Learn** | A scam library (how each scam works, signs, what to do, tap-to-check examples) and a *Spot the scam* quiz. |
 | **Accessible** | Hindi interface, large-text mode, dark mode, phone-first layout, keyboard and screen-reader friendly (axe checks in CI). |
 

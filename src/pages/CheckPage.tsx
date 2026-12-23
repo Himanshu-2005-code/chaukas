@@ -6,6 +6,7 @@ import { useAiStatus } from "../lib/ai";
 import { addHistory, useStore, useT } from "../state/store";
 import { Result } from "../components/Result";
 import { useRoute } from "../state/router";
+import { WhyChaukas } from "../components/WhyChaukas";
 
 export const EXAMPLES = [
   { label: "KYC link", sender: "9812345670", text: "Dear customer your SBI account will be blocked today. Update your PAN card KYC immediately at sbi-kyc-update.in" },
@@ -107,10 +108,17 @@ export function CheckPage() {
   return (
     <div className="check">
       <header className="hero">
+        <p className="kicker">{t("Scam hai ya sach?", "स्कैम है या सच?")}</p>
         <h1>
           {t("Is this message a scam?", "क्या यह संदेश ठगी है?")}
         </h1>
-        <p>{t("Paste an SMS, WhatsApp message or UPI request. Chaukas checks it on your phone: nothing is uploaded.", "SMS, WhatsApp या UPI संदेश पेस्ट करें। चौकस आपके फ़ोन पर ही जाँच करता है: कुछ भी अपलोड नहीं होता।")}</p>
+        <p>{t("Paste any SMS, WhatsApp message or UPI request. In seconds, Chaukas shows what's fake, explains why in English or Hindi, and tells you exactly what to do.", "कोई भी SMS, WhatsApp या UPI संदेश पेस्ट करें। चौकस कुछ ही सेकंड में बताता है क्या नकली है, क्यों, और अब क्या करना है।")}</p>
+        <ul className="badges">
+          <li>🔒 {t("Never uploaded", "कभी अपलोड नहीं")}</li>
+          <li>🗣️ {t("English · हिन्दी · Hinglish", "हिन्दी · English · Hinglish")}</li>
+          <li>📴 {t("Works offline", "ऑफ़लाइन भी")}</li>
+          <li>₹0 {t("Free, no sign-up", "मुफ़्त, बिना साइन-अप")}</li>
+        </ul>
       </header>
 
       <form
@@ -176,6 +184,7 @@ export function CheckPage() {
       </div>
 
       <div ref={resultRef}>{result && <Result a={result.a} text={result.text} aiNote={result.note} />}</div>
+      {!result && <WhyChaukas />}
     </div>
   );
 }

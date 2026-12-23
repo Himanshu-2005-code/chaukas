@@ -107,3 +107,12 @@ describe("family warning", () => {
     expect(w).toContain("ठगी");
   });
 });
+
+describe("read aloud", () => {
+  it("speaks the verdict, flags and helpline in Hindi", async () => {
+    const { spokenText } = await import("../lib/speak");
+    const s = spokenText(analyze("Enter UPI PIN to receive cashback"), true);
+    expect(s).toContain("ठगी");
+    expect(s).toContain("1930");
+  });
+});

@@ -84,3 +84,26 @@ test("no serious accessibility problems on main pages", async ({ page }) => {
     expect(bad.map((v) => `${path}: ${v.id} ${v.nodes[0]?.target}`)).toEqual([]);
   }
 });
+
+test("family set-up link opens in Hindi with big text", async ({ page }) => {
+  await page.goto("/?setup=family");
+  await expect(page.locator("html")).toHaveAttribute("lang", "hi");
+  await expect(page.locator("html")).toHaveClass(/big/);
+  await expect(page.getByRole("status")).toContainText("परिवार");
+  await expect(page).toHaveURL(/\/$/);
+});
+
+test("share-as-picture makes a PNG alert card", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "KYC link" }).click();
+  const download = page.waitForEvent("download");
+  await page.getByRole("button", { name: /Share as picture/ }).click();
+  const d = await download;
+  expect(d.suggestedFilename()).toBe("chaukas-scam-alert.png");
+});
+
+test("home page explains why to use Chaukas", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: /Why Chaukas/ })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Send on WhatsApp" })).toHaveAttribute("href", /setup%3Dfamily/);
+});

@@ -1,4 +1,6 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { canSpeak, speak, spokenText, stopSpeaking } from "../lib/speak";
+import { drawCard } from "../lib/card";
 import type { Analysis } from "../engine/types";
 import { SCAMS } from "../data/scams";
 import { useStore, useT } from "../state/store";
@@ -14,6 +16,38 @@ export function Result({ a, text, aiNote }: { a: Analysis; text: string; aiNote:
   const { settings } = useStore();
   const hi = settings.lang === "hi";
   const [lost, setLost] = useState<boolean | null>(null);
+  const [speaking, setSpeaking] = useState(false);
+  const [cardMsg, setCardMsg] = useState("");
+  useEffect(() => () => stopSpeaking(), []);
+  const readAloud = () => {
+    if (speaking) {
+      stopSpeaking();
+      setSpeaking(false);
+      return;
+    }
+    setSpeaking(true);
+    speak(spokenText(a, hi), hi, () => setSpeaking(false));
+  };
+  const sharePicture = async () => {
+    const blob = await drawCard(a, text, info ? (hi ? info.nameHi : info.name) : undefined, hi);
+    if (!blob) return;
+    const file = new File([blob], "chaukas-scam-alert.png", { type: "image/png" });
+    if (navigator.canShare?.({ files: [file] })) {
+      try {
+        await navigator.share({ files: [file], title: "Scam alert", text: hi ? "ठगी से सावधान! चौकस से जाँचा।" : "Scam alert, checked with Chaukas." });
+        return;
+      } catch {
+        /* cancelled: fall back to download */
+      }
+    }
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "chaukas-scam-alert.png";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+    setCardMsg(t("Picture saved. Send it on WhatsApp to warn your family.", "चित्र सेव हो गया। परिवार को WhatsApp पर भेजें।"));
+  };
   const info = a.type ? SCAMS.find((s) => s.type === a.type) : undefined;
   const label = {
     scam: t("Likely a scam", "यह ठगी लगती है"),
@@ -50,7 +84,31 @@ export function Result({ a, text, aiNote }: { a: Analysis; text: string; aiNote:
           <p>{sub}</p>
         </div>
         <Meter value={a.risk} />
+        {a.verdict === "scam" && (
+          <span className="stamp" aria-hidden="true">
+            {hi ? "ठगी" : "SCAM"}
+          </span>
+        )}
       </div>
+
+      <div className="actions">
+        {canSpeak() && (
+          <button className="btn" onClick={readAloud} aria-pressed={speaking}>
+            {speaking ? "⏹" : "🔊"} {speaking ? t("Stop", "रोकें") : t("Read aloud", "सुनें")}
+          </button>
+        )}
+        {a.verdict !== "safe" && (
+          <>
+            <button className="btn" onClick={sharePicture}>
+              🖼️ {t("Share as picture", "चित्र भेजें")}
+            </button>
+            <button className="btn" onClick={share}>
+              👨‍👩‍👧 {t("Warn family", "परिवार को बताएँ")}
+            </button>
+          </>
+        )}
+      </div>
+      {cardMsg && <p className="hint">{cardMsg}</p>}
 
       {info && (
         <p className="type-chip">
@@ -153,9 +211,6 @@ export function Result({ a, text, aiNote }: { a: Analysis; text: string; aiNote:
               </ol>
             </div>
           )}
-          <button className="btn share" onClick={share}>
-            👨‍👩‍👧 {t("Warn my family", "परिवार को सावधान करें")}
-          </button>
         </div>
       )}
     </section>

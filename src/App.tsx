@@ -12,6 +12,20 @@ import { Intro } from "./components/Intro";
 import { Logo } from "./components/Logo";
 
 const INTRO_KEY = "chaukas.introAt";
+
+// A family set-up link (?setup=family) switches to Hindi and big text once.
+let familyWelcome = false;
+try {
+  const q = new URLSearchParams(location.search);
+  if (q.get("setup") === "family") {
+    setSettings({ lang: "hi", bigText: true });
+    familyWelcome = true;
+    q.delete("setup");
+    history.replaceState(null, "", location.pathname + (q.toString() ? `?${q}` : "") + location.hash);
+  }
+} catch {
+  /* ignore */
+}
 function shouldShowIntro() {
   try {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
@@ -29,6 +43,7 @@ export default function App() {
   const { parts } = useRoute();
   const ai = useAiStatus();
   const [intro, setIntro] = useState(shouldShowIntro);
+  const [welcome, setWelcome] = useState(familyWelcome);
 
   useEffect(() => setAiEnabled(settings.ai), [settings.ai]);
   const dark = settings.theme === "dark" || (settings.theme === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
@@ -89,6 +104,16 @@ export default function App() {
         </div>
       </header>
       <main id="main" key={page} className="fade">
+        {welcome && (
+          <div className="welcome-banner" role="status">
+            <p>
+              {t("Your family set up Chaukas for you. Paste any doubtful message below and press the big button.", "आपके परिवार ने आपके लिए चौकस सेट किया है। कोई भी शक वाला संदेश नीचे पेस्ट करें और बड़ा बटन दबाएँ।")}
+            </p>
+            <button className="btn" onClick={() => setWelcome(false)}>
+              {t("OK", "ठीक है")}
+            </button>
+          </div>
+        )}
         {page === "" && <CheckPage />}
         {page === "library" && <LibraryPage type={parts[1]} />}
         {page === "quiz" && <QuizPage />}
