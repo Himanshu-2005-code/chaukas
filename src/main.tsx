@@ -5,6 +5,12 @@ import "./themes.css";
 import "./unbait.css";
 import App from "./App.tsx";
 
+// Old Chaukas addresses: browsers with a saved offline copy skip the server
+// redirect, so move them to the new address here.
+if (/^chaukas-(scam-checker|sigma)\.vercel\.app$/.test(location.hostname)) {
+  location.replace("https://unbait-app.vercel.app" + location.pathname + location.search + location.hash);
+}
+
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <App />
