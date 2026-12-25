@@ -1,5 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "vite",
-  "functions": { "api/lookup.ts": { "maxDuration": 30 } }
+  "functions": { "api/lookup.ts": { "maxDuration": 30 } },
+  "redirects": [
+    { "source": "/:path*", "has": [{ "type": "host", "value": "chaukas-scam-checker.vercel.app" }], "destination": "https://unbait-app.vercel.app/:path*", "permanent": true },
+    { "source": "/:path*", "has": [{ "type": "host", "value": "chaukas-sigma.vercel.app" }], "destination": "https://unbait-app.vercel.app/:path*", "permanent": true }
+  ]
 }
