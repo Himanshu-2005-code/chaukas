@@ -11,9 +11,9 @@ export default defineConfig({
       registerType: "autoUpdate",
       injectRegister: false,
       manifest: {
-        name: "Chaukas — scam checker",
-        short_name: "Chaukas",
-        description: "Check SMS, WhatsApp and UPI messages for scams. Runs on your phone.",
+        name: "Unbait — scam checker",
+        short_name: "Unbait",
+        description: "Check texts, e-mails, links, QR codes and phone numbers for scams. Runs on your device.",
         theme_color: "#3D3BBF",
         background_color: "#eef1f6",
         display: "standalone",
@@ -23,17 +23,17 @@ export default defineConfig({
           { src: "/pwa-512.png", sizes: "512x512", type: "image/png" },
           { src: "/pwa-512.png", sizes: "512x512", type: "image/png", purpose: "any maskable" },
         ],
-        // Installed on Android, Chaukas appears in the Share menu: share a message straight into it.
+        // Installed on Android, Unbait appears in the Share menu: share a message straight into it.
         share_target: { action: "/", method: "GET", params: { title: "title", text: "text", url: "url" } },
       },
       workbox: {
         globPatterns: ["**/*.{js,mjs,css,html,svg,png}"],
         globIgnores: ["ocr/**"],
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
-        navigateFallbackDenylist: [/^\/ocr\//],
+        navigateFallbackDenylist: [/^\/ocr\//, /^\/api\//],
         runtimeCaching: [
-          { urlPattern: ({ url }) => url.pathname.startsWith("/ocr/"), handler: "CacheFirst", options: { cacheName: "chaukas-ocr", cacheableResponse: { statuses: [0, 200] } } },
-          { urlPattern: ({ url }) => url.pathname.startsWith("/assets/") && url.pathname.endsWith(".wasm"), handler: "CacheFirst", options: { cacheName: "chaukas-ai", cacheableResponse: { statuses: [0, 200] } } },
+          { urlPattern: ({ url }) => url.pathname.startsWith("/ocr/"), handler: "CacheFirst", options: { cacheName: "unbait-ocr", cacheableResponse: { statuses: [0, 200] } } },
+          { urlPattern: ({ url }) => url.pathname.startsWith("/assets/") && url.pathname.endsWith(".wasm"), handler: "CacheFirst", options: { cacheName: "unbait-ai", cacheableResponse: { statuses: [0, 200] } } },
         ],
       },
     }),

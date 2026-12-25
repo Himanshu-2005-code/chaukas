@@ -1,5 +1,5 @@
 import { analyze, fuse, PATTERNS, semanticVote, type Pattern } from "../engine/analyze";
-import type { Analysis } from "../engine/types";
+import type { Analysis, RegionId } from "../engine/types";
 import { embed } from "./ai";
 
 let library: Array<Pattern & { vec: number[] }> | null = null;
@@ -12,19 +12,25 @@ async function getLibrary(): Promise<Array<Pattern & { vec: number[] }> | null> 
   return library;
 }
 
-/** Rules first (instant), then the on-device AI refines the result if it is available. */
-export async function checkWithAi(text: string, sender: string): Promise<Analysis | null> {
+/** The on-device AI's vote on some words: how close they are in meaning to known scams. */
+export async function aiVote(text: string): Promise<ReturnType<typeof semanticVote> | null> {
   const lib = await getLibrary();
   if (!lib) return null;
   const v = await embed([text]);
   if (!v) return null;
-  return fuse(analyze(text, sender), semanticVote(v[text], lib));
+  return semanticVote(v[text], lib);
 }
 
-export async function checkManyWithAi(items: Array<{ text: string; sender?: string }>): Promise<Analysis[] | null> {
+/** Rules first (instant), then the on-device AI refines any result. */
+export async function refineWithAi(base: Analysis, words: string): Promise<Analysis | null> {
+  const vote = await aiVote(words);
+  return vote ? fuse(base, vote) : null;
+}
+
+export async function checkManyWithAi(items: Array<{ text: string; sender?: string; region?: RegionId }>): Promise<Analysis[] | null> {
   const lib = await getLibrary();
   if (!lib) return null;
   const v = await embed(items.map((i) => i.text));
   if (!v) return null;
-  return items.map((i) => fuse(analyze(i.text, i.sender), semanticVote(v[i.text], lib)));
+  return items.map((i) => fuse(analyze(i.text, i.sender, i.region ?? "IN"), semanticVote(v[i.text], lib)));
 }

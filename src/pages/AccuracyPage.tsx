@@ -33,7 +33,7 @@ export function score(results: Analysis[]) {
 export function AccuracyPage() {
   const t = useT();
   const { settings } = useStore();
-  const rules = TEST_SET.map((m) => analyze(m.text, m.sender));
+  const rules = TEST_SET.map((m) => analyze(m.text, m.sender, m.region ?? "IN"));
   const rs = score(rules);
   const [ai, setAi] = useState<Analysis[] | null>(null);
   const [state, setState] = useState<"idle" | "running" | "failed">("idle");
@@ -50,10 +50,10 @@ export function AccuracyPage() {
 
   return (
     <div className="page">
-      <h1>{t("How accurate is Chaukas?", "चौकस कितना सही है?")}</h1>
+      <h1>{t("How accurate is Unbait?", "Unbait कितना सही है?")}</h1>
       <p className="lead">
         {t(
-          `Measured live on ${TEST_SET.length} labelled messages (${TEST_SET.filter((m) => m.scam).length} scams, ${TEST_SET.filter((m) => !m.scam).length} genuine) that are kept apart from the examples the AI learns from.`,
+          `Measured live on ${TEST_SET.length} labelled messages from 8 regions and 4 languages (${TEST_SET.filter((m) => m.scam).length} scams, ${TEST_SET.filter((m) => !m.scam).length} genuine), kept apart from the examples the AI learns from.`,
           `${TEST_SET.length} लेबल वाले संदेशों पर अभी मापा गया, जो AI के उदाहरणों से अलग रखे गए हैं।`,
         )}
       </p>

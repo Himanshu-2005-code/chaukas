@@ -4,7 +4,8 @@
 @import "@fontsource/martel/900.css";
 
 /*
-  Five looks, each from a different corner of Indian everyday life.
+  Five looks: Ink (rubber stamps on paper), Night, Print (newspaper, highest
+  contrast), Festival and Neon.
   Every theme sets colour, type, corner shape, shadow and background texture,
   so they feel like different products, not recoloured copies.
   Variables are set on [data-theme] (not only :root) so the theme picker
@@ -15,8 +16,8 @@
   color: var(--ink);
 }
 
-/* 1. Stamp: inked rubber stamps on an office form (default) */
-[data-theme="stamp"] {
+/* 1. Ink: inked rubber stamps on an office form (default) */
+[data-theme="ink"] {
   --paper: #eef1f6;
   --sheet: #ffffff;
   --ink: #14213d;
@@ -43,8 +44,8 @@
   color-scheme: light;
 }
 
-/* 2. Raat: the same stamps under a night lamp */
-[data-theme="raat"] {
+/* 2. Night: the same stamps under a night lamp */
+[data-theme="night"] {
   --paper: #0d1324;
   --sheet: #161e35;
   --ink: #e9ecf6;
@@ -71,8 +72,8 @@
   color-scheme: dark;
 }
 
-/* 3. Akhbaar: the morning newspaper. Big serif, sharp rules, very high contrast. */
-[data-theme="akhbaar"] {
+/* 3. Print: the morning newspaper. Big serif, sharp rules, very high contrast. */
+[data-theme="print"] {
   --paper: #e7e6e1;
   --sheet: #f6f5f1;
   --ink: #000000;
@@ -98,31 +99,31 @@
   --texture: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.035) 0 1px, transparent 1px 4px);
   color-scheme: light;
 }
-[data-theme="akhbaar"] .display,
-[data-theme="akhbaar"] h1,
-[data-theme="akhbaar"] .stamp-main,
-[data-theme="akhbaar"] .risk-num {
+[data-theme="print"] .display,
+[data-theme="print"] h1,
+[data-theme="print"] .stamp-main,
+[data-theme="print"] .risk-num {
   font-weight: 900;
   letter-spacing: -0.02em;
   font-variation-settings: normal;
 }
-[data-theme="akhbaar"] .display {
+[data-theme="print"] .display {
   border-top: 6px double #000;
   border-bottom: 2px solid #000;
   padding: 10px 0 12px;
   line-height: 1.02;
 }
-[data-theme="akhbaar"] .card,
-[data-theme="akhbaar"] .composer,
-[data-theme="akhbaar"] .try,
-[data-theme="akhbaar"] .highlighted,
-[data-theme="akhbaar"] .tabs-seg button {
+[data-theme="print"] .card,
+[data-theme="print"] .composer,
+[data-theme="print"] .try,
+[data-theme="print"] .highlighted,
+[data-theme="print"] .tabs-seg button {
   border-width: 2px;
   border-color: #000;
 }
 
 /* 4. Rangoli: festival colours, rounded and playful */
-[data-theme="rangoli"] {
+[data-theme="festival"] {
   --paper: #fff3f8;
   --sheet: #ffffff;
   --ink: #3a0d2e;
@@ -150,7 +151,7 @@
     radial-gradient(circle at 23px 23px, rgba(0, 121, 107, 0.12) 2px, transparent 2.5px) 0 0 / 26px 26px;
   color-scheme: light;
 }
-[data-theme="rangoli"] .display {
+[data-theme="festival"] .display {
   font-weight: 800;
   letter-spacing: -0.02em;
   line-height: 0.98;
@@ -335,8 +336,8 @@ body {
   padding: 6px;
   box-shadow: 0 10px 30px rgba(10, 15, 40, 0.18);
 }
-[data-theme="akhbaar"] .tabs,
-[data-theme="akhbaar"] .action-bar {
+[data-theme="print"] .tabs,
+[data-theme="print"] .action-bar {
   border: 2px solid #000;
   box-shadow: 4px 4px 0 #000;
 }

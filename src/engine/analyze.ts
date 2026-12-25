@@ -1,4 +1,4 @@
-import type { Analysis, Flag, ScamType, Verdict } from "./types";
+import type { Analysis, CheckKind, Flag, RegionId, ScamType, Verdict } from "./types";
 import { findFlags, findSafeSignals } from "./rules";
 import { checkLink, findLinks } from "./links";
 import { checkSender } from "./sender";
@@ -15,11 +15,11 @@ export function verdictFor(risk: number): Verdict {
  * Check a message with the explainable rules only. Every point of risk comes
  * from a red flag the user can see, so the result is never a black box.
  */
-export function analyze(text: string, sender = ""): Analysis {
+export function analyze(text: string, sender = "", region: RegionId = "US", kind: CheckKind = "message"): Analysis {
   const flags = findFlags(text);
   const found = findLinks(text);
-  const links = found.map((l) => checkLink(l.url));
-  const senderReport = checkSender(sender, text);
+  const links = found.map((l) => checkLink(l.url, region));
+  const senderReport = checkSender(sender, text, region);
   const safeSignals = findSafeSignals(text);
 
   const extra: Flag[] = [];
@@ -32,7 +32,7 @@ export function analyze(text: string, sender = ""): Analysis {
       title: worst.risk === "high" ? "Contains a dangerous-looking link" : "Contains a link worth checking",
       titleHi: worst.risk === "high" ? "ख़तरनाक दिखने वाला लिंक" : "जाँचने लायक लिंक",
       why: worst.reasons.join(" "),
-      whyHi: "यह लिंक असली बैंक या सरकारी वेबसाइट का नहीं लगता। इसे न खोलें।",
+      whyHi: "यह लिंक असली बैंक, कंपनी या सरकारी वेबसाइट का नहीं लगता। इसे न खोलें।",
       spans: [[pos.start, pos.end]],
     });
   }
@@ -43,7 +43,7 @@ export function analyze(text: string, sender = ""): Analysis {
       title: "The sender doesn't match who it claims to be",
       titleHi: "भेजने वाला वह नहीं लगता जो होने का दावा करता है",
       why: senderReport.note,
-      whyHi: "बैंक और सरकार निजी या विदेशी नंबर से संदेश नहीं भेजते।",
+      whyHi: "बैंक और सरकार निजी या विदेशी नंबर या ईमेल पते से संदेश नहीं भेजते।",
       spans: [],
     });
   }
@@ -54,11 +54,14 @@ export function analyze(text: string, sender = ""): Analysis {
   if (safeSignals.length && !all.some((f) => f.weight >= 0.7)) p *= 0.5;
   const risk = Math.round(p * 100);
   return {
+    kind,
+    region,
     verdict: verdictFor(risk),
     risk,
     type: pickType(all),
     semantic: null,
     flags: all,
+    words: text,
     links,
     sender: senderReport,
     safeSignals,
@@ -153,4 +156,18 @@ export function fuse(base: Analysis, vote: ReturnType<typeof semanticVote>): Ana
     type: base.type ?? (aiScam >= 0.45 ? vote.type : null),
     semantic: { type: vote.type ?? "safe", similarity: vote.similarity, example: vote.example },
   };
+}
+
+/**
+ * Add more red flags (from an e-mail's headers, a QR code or a live lookup)
+ * to an existing result, keeping what the rules and AI already found.
+ */
+export function addFlags(a: Analysis, extra: Flag[]): Analysis {
+  const fresh = extra.filter((e) => !a.flags.some((f) => f.id === e.id));
+  if (!fresh.length) return a;
+  const p0 = a.risk / 100;
+  const p = 1 - (1 - p0) * fresh.reduce((acc, f) => acc * (1 - f.weight), 1);
+  const risk = Math.round(Math.min(1, p) * 100);
+  const flags = [...a.flags, ...fresh].sort((x, y) => y.weight - x.weight);
+  return { ...a, flags, risk, verdict: verdictFor(risk), type: a.type ?? flags.find((f) => f.type)?.type ?? null };
 }

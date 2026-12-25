@@ -1,141 +1,123 @@
-# Chaukas · चौकस
+# Unbait
 
-![Chaukas](docs/logo-banner.png)
+![Unbait](docs/banner.png)
 
-**Scam hai ya sach?** India lost over ₹19,800 crore to cyber fraud in 2025 (I4C, NCRP data), and it usually starts with one message. Chaukas (Hindi for *alert*) checks a suspicious SMS, WhatsApp message or UPI request and tells you, in plain English or Hindi, whether it looks like a scam, **why**, and **exactly what to do next**. It runs on your phone: the message is never uploaded.
+**Is it bait?** Scams don't only come by text any more. They come as fake toll texts, spoofed e-mails, look-alike links, QR stickers on parking meters and missed calls from numbers that charge you to call back. Unbait checks all of them in one place. It tells you, in plain words, whether something looks like a scam, **which words gave it away**, and **exactly who to call where you live**. The message is checked on your device and never uploaded.
 
-**Live app:** https://chaukas-scam-checker.vercel.app  ·  Built for **ForgeHacks December 2026**, track **AI + Cybersecurity**.
+**Live app:** https://unbait.vercel.app · Built for **ForgeHacks December 2026**, track **AI + Cybersecurity**.
 
----
+| Home | Link with live lookup | Spoofed e-mail | QR code |
+|---|---|---|---|
+| ![](docs/screenshots/01-home.png) | ![](docs/screenshots/04-link-live-lookup.png) | ![](docs/screenshots/05-email.png) | ![](docs/screenshots/06-qr.png) |
 
-### Five looks
+## What it checks
 
-Pick a look from the palette button. Each changes colour, type, corner shape and texture, not just the accent:
-
-| Stamp | Raat | Akhbaar | Rangoli | Neon |
-|---|---|---|---|---|
-| ![](docs/screenshots/17-theme-stamp.png) | ![](docs/screenshots/17-theme-raat.png) | ![](docs/screenshots/17-theme-akhbaar.png) | ![](docs/screenshots/17-theme-rangoli.png) | ![](docs/screenshots/17-theme-neon.png) |
-| Inked office stamps (default) | The same stamps at night | Newspaper: Martel serif, sharp rules, highest contrast for older eyes | Festival colours, Baloo 2, rounded | Mumbai at midnight, glowing signs |
-
-Every theme passes automated accessibility (contrast) checks on every screen.
-
-## Why Chaukas, when scam checkers already exist?
-
-Truecaller's Scam Checker (launched in India in September 2026), Norton Genie and Bitdefender Scamio check messages against their cloud databases and AI. They're useful, especially for looking up a known number. Chaukas is built for a different job:
-
-| | Chaukas | Typical cloud scam checkers |
-|---|---|---|
-| Your message (often with your OTP, account number, name) | **Stays on your phone**: the AI runs in the browser | Sent to the company's servers |
-| Answer | **Fake words highlighted and explained**, so you learn to spot it | Mostly a score, label or short verdict |
-| Language | **English, Hindi and Hinglish**, full Hindi interface | Mostly English |
-| Next step | **1930 / cybercrime.gov.in if money is lost, Chakshu if not** | General tips |
-| For elders | **Read-aloud, big text, a one-tap "Protect your parents" link** | — |
-| Sharing | **Red-flag picture card** for the family WhatsApp group | Text or nothing |
-| Needs | Nothing: no account, works offline after first visit | Internet, sometimes an app or account |
-
-Chaukas complements number-lookup tools: use them for the caller, use Chaukas for the message.
-
-## The problem
-
-In India most digital fraud starts with one message: a fake "KYC update" link, "your electricity will be cut tonight", a "digital arrest" call from fake police, a part-time "like YouTube videos" job, or a UPI "collect request" that takes money instead of sending it. The people most at risk (parents, grandparents, first-time UPI users) are the least sure what to check, and the official help numbers aren't well known.
-
-Generic spam filters say "spam" or "not spam". They don't explain anything, they don't speak Hindi, and they don't tell you that **1930** is the number to call if money is gone.
-
-## What Chaukas does
-
-| | |
+| Check | What Unbait looks at |
 |---|---|
-| **Paste, share or screenshot** | Paste the text, share it from any app (installed PWA appears in Android's Share menu), or upload a screenshot that is read with on-device OCR. |
-| **Clear verdict** | *Likely a scam* / *Be careful* / *No red flags found*, with a 0–100 risk gauge and the scam type (KYC, UPI, digital arrest, job, investment, prize, courier, electricity, loan, fake customer care, OTP, blackmail). |
-| **Explainable red flags** | Every risky phrase is **highlighted in the message itself**, and each flag explains in one sentence why it's dangerous, in English and Hindi. |
-| **Link checker** | Finds links with or without `https://`, and flags look-alike bank/government domains (`sbi-kyc-update.in`), one-letter typosquats, short links, bare IP addresses, punycode, risky endings like `.top`/`.xyz`, and `.apk` app downloads. Official domains (`.gov.in`, `.bank.in`, `onlinesbi.sbi`, …) are recognised. |
-| **Sender checker** | Reads India's SMS header codes (since May 2025 business senders end in `-P` promotional, `-S` service, `-T` transactional, `-G` government). A "bank" warning from a 10-digit mobile or a foreign number is flagged. |
-| **On-device AI** | A small sentence-embedding model (all-MiniLM-L6-v2 via Transformers.js) compares the message's meaning with a library of known scam patterns and genuine messages, catching new wording that no rule covers. |
-| **What to do now** | One question: *did you lose money or share a code?* Yes → call **1930**, call your bank, file at **cybercrime.gov.in**. No → report the number on **Chakshu (Sanchar Saathi)** and block it. |
-| **Warn my family** | One tap shares a bilingual warning to WhatsApp. |
-| **Read aloud** | One tap reads the verdict and the red flags aloud in Hindi or English, using the phone's own voices. |
-| **Share as picture** | Makes a "SCAM ALERT" image card with the message and red flags, sized for WhatsApp, to forward to the family group. |
-| **Protect your parents** | Send a link that opens Chaukas in Hindi with big text and a welcome note, so a parent can check messages alone. |
-| **Learn** | A scam library (how each scam works, signs, what to do, tap-to-check examples) and a *Spot the scam* quiz. |
-| **Accessible** | Hindi interface, large-text mode, dark mode, phone-first layout, keyboard and screen-reader friendly (axe checks in CI). |
+| **Message** (SMS, WhatsApp, DM, or a screenshot) | 29 explainable red-flag rules (codes and PINs, “safe account”, gift cards, tolls, tax refunds, “Hi Mum”, fake police, delivery fees, task jobs, remote-access apps…). Each risky phrase is highlighted in the message itself and explained. Strongest signals are also read in Spanish, French, German, Portuguese and Arabic; English, Hindi and Hinglish are covered in full. Screenshots are read with on-device OCR. |
+| **E-mail** | Paste the visible e-mail or the full source (“Show original”). Finds a display name that doesn't match the real address, look-alike sender domains, company mail from free webmail, Reply-To redirection, **SPF/DKIM/DMARC failures**, links whose text shows one site but open another, risky attachments (HTML, SVG, ISO, scripts, password-locked archives) and QR-code phishing. |
+| **Link** | Look-alikes (`paypa1.com`), decoys (`usps.com-trackwrd.top`), fake government sites for your region, short links, bare IPs, punycode, risky endings, app downloads. Then an optional **live lookup**: how old the domain is (RDAP), where the link really ends up after redirects, and whether the final page is a **sign-in page pretending to be a brand**. Only the link is sent, never the message. |
+| **QR code** | From a photo, screenshot or the camera, decoded on the device. Explains what scanning does: opens a website, makes a **UPI / PayNow / bank payment** (“it sends money; it can never receive it”), pays a crypto wallet, joins Wi-Fi, texts a premium number. Where you found it (a sticker on a meter, or sent by a “buyer”) changes the risk. |
+| **Phone number** | Country, kind of number (mobile, VoIP, premium-rate, personal forwarding), validity, “one-ring” callback countries, and what the caller claimed to be. Reminds that caller ID can be faked. |
+| **Password** | Strength estimated like an attacker guesses (common passwords, words, years, keyboard runs), plus a **breach check** with Have I Been Pwned's k-anonymity API: only 5 characters of the SHA-1 hash leave the device, with padding. Makes random 5-word passphrases. Passwords are never stored. |
 
-## Screenshots
+## Eight regions
 
-| Scam explained | What to do | AI catches new wording |
-|---|---|---|
-| ![](docs/screenshots/02-result-phone.png) | ![](docs/screenshots/03-what-to-do-phone.png) | ![](docs/screenshots/07-ai-catches-hinglish-desktop.png) |
-| **Hindi + dark mode** | **Scam library** | **Measured accuracy** |
-| ![](docs/screenshots/12-hindi-dark-desktop.png) | ![](docs/screenshots/09-library-desktop.png) | ![](docs/screenshots/11-accuracy-desktop.png) |
+India, United States, United Kingdom, European Union, Canada, Australia, Singapore, UAE. For each region Unbait knows:
 
-## How the detection works
+- the **real government domains** (`.gov.in`, `.gov`, `.gov.uk`, `canada.ca`/`.gc.ca`, `.gov.au`, `.gov.sg`, `.gov.ae`, `gouv.fr`, `bund.de`, …) and the brands scammers copy there, with their real domains;
+- **how real senders text you**: India's `-P/-S/-T/-G` headers, Singapore's “Likely-SCAM” label, Australia's “Unverified” label (since 1 July 2026), short codes, and scam texts sent from e-mail addresses;
+- **who to call**: 1930 and Chakshu (India), ReportFraud.ftc.gov, IC3 and 7726 (US), Report Fraud 0300 123 2040, 159 and 7726 (UK), 17Cyber, 33700, INCIBE 017 and more (EU), Report Cybercrime and Fraud and 1-888-495-8501 (Canada), Scamwatch, ReportCyber and IDCARE (Australia), ScamShield 1799 (Singapore), eCrime and Aman 800 2626 (UAE).
 
-```
-message + sender
-   │
-   ├─ 20 red-flag rules (English, Hinglish, Hindi)  ─┐   each flag has a weight,
-   ├─ link checker (look-alikes, shorteners, .apk) ──┤   a text span and an
-   ├─ sender checker (TRAI header codes)  ───────────┤   explanation
-   │                                                 ▼
-   │                                    noisy-OR → rule risk (0–100)
-   │                                                 │
-   └─ on-device AI: MiniLM embedding → 5-nearest     │
-      neighbours in the pattern library  ────────────┴─► fused risk → verdict
-```
+The region is guessed from the device's time zone and can be changed in one tap. Messages from anywhere still get every check.
 
-* **Rules first, instantly.** Each red flag is a weighted, explainable signal; they combine with a noisy-OR, so independent warning signs add up. Genuine-message signals ("do not share your OTP", masked account numbers) lower the score.
-* **AI second.** The model turns the message into a 384-number meaning vector in a Web Worker. A distance-weighted k-NN vote over ~60 scam and genuine examples says how scam-like it is and which scam it resembles. The AI can raise the risk of new wording, and lower it a little for ordinary messages, but it **never erases a strong red flag** (OTP request, PIN-to-receive, digital-arrest threat, dangerous link).
-* **Works without AI.** If the model can't load (offline, old phone), the rules still give a full, explained answer.
+## After a scam: the evidence report
+
+Police and banks move faster with the facts in one place. One tap makes a **PDF evidence report**: what happened (date, channel, who they claimed to be, money lost, payment method, reference), the message with a SHA-256 fingerprint, the e-mail headers, phone or QR details, every red flag, the live lookup, your screenshot, and the region's reporting steps. It can also be copied as text to paste into an online police form. Nothing leaves the device until you send it.
+
+## Made for everyone
+
+- English and a full Hindi interface; read-aloud with adjustable speed and the local accent.
+- Normal, large and extra-large text; five looks (Ink, Night, Print for highest contrast, Festival, Neon), each passing automated WCAG AA checks.
+- Full, calm or no motion; the 3D scene and the opening animation can be turned off.
+- A “Protect a parent” link opens Unbait with big text, in their language and region.
+- Share a red-flag picture to the family group, or a ready-made warning.
+- A scam library (19 scam types, sorted by what's common in your region) and a “Spot the scam” quiz.
+- Installable, works offline, shows up in Android's Share menu.
+
+## How detection works
+
+1. **Rules** (instant, on the device): each rule is a set of patterns with a weight and a plain-language reason. Red flags combine with a noisy-OR, so several weak signs add up but one strong sign is enough. Signs of genuine messages (“do not share this code”, masked card numbers, “Reply STOP”) lower the risk.
+2. **Link, sender, e-mail, QR and phone checks** add their own flags, using the region's data.
+3. **On-device AI**: a small sentence-embedding model (all-MiniLM-L6-v2 via Transformers.js, about 23 MB, downloaded once) compares the meaning of the message with a library of known scams and genuine messages. It catches new wording no rule covers, and can lower the risk of ordinary messages, but never erases a strong red flag.
+4. **Live lookup** (optional, server): a Vercel Function resolves the host with DNS-over-HTTPS (refusing private addresses), follows redirects by hand, reads only the start of the final page for its title and a password box, and queries RDAP for the registration date. Google Safe Browsing is used if a key is configured. Nothing is stored.
 
 ## Accuracy (measured, not claimed)
 
-The **Accuracy** page in the app runs both checkers live over a held-out set of 40 labelled messages (20 scams, 20 genuine) that are kept separate from the AI's pattern library.
+A held-out set of **77 labelled messages** (45 scams, 32 genuine) from all 8 regions and 4 languages, written separately from the examples the AI learns from. With rules alone:
 
-| | Accuracy | Scams caught | False alarms |
-|---|---|---|---|
-| Red-flag rules | **97.5%** | 19 / 20 | 0 / 20 |
-| Rules + on-device AI | **95%** | **20 / 20** | 2 / 20 |
+| | Result |
+|---|---|
+| Scams caught | 44 of 45 (97.8%) |
+| False alarms on genuine messages | 0 of 32 |
+| Overall | 76 of 77 (98.7%) |
 
-The AI catches the one scam the rules miss (a Hinglish "OTP aaya hoga, bata dijiye" message with no keywords in English), at the cost of two "be careful" warnings on harmless messages. We show both numbers rather than hide the trade-off.
-
-**Honest note:** the test messages are written by us to match scams described in public advisories (Sanchar Saathi, I4C, RBI, police alerts). They are not real people's messages, and real-world accuracy will be lower. Chaukas gives guidance, not a guarantee.
+The one miss is a Hinglish OTP request with no keyword, which is the AI's job. The app's **Accuracy** page re-runs this live in your browser, with and without the AI. These are our own test messages, so real-world accuracy will be lower; it's a regression guard, not a benchmark.
 
 ## Privacy
 
-No server, no account, no analytics. Messages are checked in the browser. The only network download is the AI model from Hugging Face the first time AI runs (about 23 MB, then cached). OCR runs on-device too (engine served from this site). History is optional and stays in your browser.
+Messages, e-mails, QR images and phone numbers are checked in the browser. Only two features use the internet, and only when you ask: the live link lookup sends the link alone, and the password breach check sends 5 characters of a hash. No account, no analytics, no ads.
 
-## Tech
+## Tests
 
-React 19 + TypeScript + Vite, Transformers.js (ONNX runtime bundled, no CDN), Tesseract.js, vite-plugin-pwa (offline + Share target), Vitest, Playwright + axe-core, oxlint, GitHub Actions, Vercel.
+- **38 unit tests** (Vitest): rules in several languages, link look-alikes and decoys in every region, sender labels, e-mail parsing and spoofing, QR payloads (UPI, EMV, crypto), phone numbers, password strength, region data, the held-out set (≥95%, zero false alarms).
+- **27 browser tests** (Playwright): every check type end to end, region switching, the evidence PDF and text, share card, settings, Hindi, family link, phone layout without sideways scrolling, and **axe accessibility checks on 11 screens in all 5 looks**.
 
 ## Run it
 
 ```bash
 npm install
-npm run dev        # http://localhost:5173
-npm test           # unit tests (engine, links, sender, AI fusion, accuracy floor)
-npm run build && npm run e2e   # browser tests: desktop, phone, accessibility
+npm run dev          # app on http://localhost:5173 (the live lookup needs `vercel dev`)
+npm test             # unit tests
+npm run build && PW_CHROME=$(which google-chrome) npx playwright test
 ```
+
+Optional: set `GOOGLE_SAFE_BROWSING_KEY` in Vercel to add Safe Browsing to the live lookup.
+
+## Tech
+
+React 19, TypeScript, Vite 8, three.js with React Three Fiber (the 3D hero, lazy-loaded), Transformers.js (on-device AI in a Web Worker), Tesseract.js (OCR), jsQR and the BarcodeDetector API, libphonenumber-js, tldts, jsPDF, Vercel Functions, Vitest, Playwright and axe-core, oxlint.
 
 ## Project layout
 
 ```
-src/engine/   rules.ts, links.ts, sender.ts, analyze.ts (fusion, k-NN)
-src/data/     scams.ts (scam library + AI patterns), testset.ts (held-out set)
-src/lib/      ai.ts + ai.worker.ts (on-device model), ocr.ts, check.ts
-src/pages/    Check, Library, Quiz, Help, Accuracy, Settings
-e2e/          Playwright tests
+src/engine/     rules, links, sender, e-mail, QR, phone, password, live-lookup flags, regions
+src/data/       scam library, examples per region, held-out test set
+src/lib/        AI worker client, OCR, QR decoding, breach check, PDF report, share card, speech
+src/three/      3D hero scene
+src/pages/      check, result, report, library, quiz, help, settings, why, family, accuracy
+api/lookup.ts   live link lookup (Vercel Function)
+e2e/            Playwright tests
 ```
 
 ## Sources for the facts in the app
 
-* 1930 national cyber fraud helpline and cybercrime.gov.in: Ministry of Home Affairs / I4C.
-* Chakshu, for reporting suspected fraud calls, SMS and WhatsApp: Department of Telecommunications, sancharsaathi.gov.in.
-* SMS header suffixes -P/-S/-T/-G and the 1600-series for bank service calls: TRAI.
-* Scam patterns: public advisories from Sanchar Saathi, I4C, RBI and state police.
+- India: I4C / National Cyber Crime Reporting Portal (1930, cybercrime.gov.in); DoT Sanchar Saathi (Chakshu); TRAI sender header suffixes.
+- US: FTC Data Spotlight, Top text scams of 2024 (Apr 2025) and ReportFraud.ftc.gov; FBI IC3; 7726.
+- UK: City of London Police, Report Fraud replaced Action Fraud on 4 Dec 2025 (reportfraud.police.uk, 0300 123 2040); 7726; report@phishing.gov.uk; 159.
+- EU: EU Agency for Fundamental Rights, online fraud survey (2026); service-public.fr and ARCEP (33700, 17Cyber).
+- Canada: RCMP, Report Cybercrime and Fraud (Nov 2025); Canadian Anti-Fraud Centre (1-888-495-8501, 2025 losses); CRA “recognize a scam”.
+- Australia: ACMA, SMS Sender ID Register and “Unverified” label from 1 July 2026; Scamwatch; ReportCyber; IDCARE 1800 595 160.
+- Singapore: IMDA SMS Sender ID Registry (“Likely-SCAM”); ScamShield helpline 1799; Singapore Police e-services.
+- UAE: u.ae report cybercrimes online; Dubai Police eCrime; Abu Dhabi Police Aman 800 2626.
+- Have I Been Pwned, Pwned Passwords k-anonymity API with padding.
 
-## What's next
+## Limits
 
-Real, consented message samples to measure real-world accuracy; more Indian languages (Tamil, Bengali, Marathi); a Hindi voice readout for elderly users; an Android share-sheet app.
+- Guidance, not a guarantee. A clean result means no known sign was found.
+- The interface is in English and Hindi; other languages are covered by the strongest red-flag patterns and by the AI only in English.
+- The EU has no single reporting service, so Unbait lists the main national ones.
+- The live lookup can't see pages that hide from automated visitors.
 
 ## Author
 

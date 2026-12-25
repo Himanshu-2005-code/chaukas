@@ -6,7 +6,7 @@ test.setTimeout(180_000);
 
 test("AI refines a check and the AI accuracy test runs", async ({ page }) => {
   await page.goto("/");
-  await page.getByLabel("Message").fill("Hello sir, kal aapke phone par ek code aaya tha, wo bata do toh aapka gift voucher activate ho jayega");
+  await page.getByRole("textbox", { name: "Message" }).fill("Hello sir, kal aapke phone par ek code aaya tha, wo bata do toh aapka gift voucher activate ho jayega");
   await page.getByRole("button", { name: "Check message" }).click();
   await expect(page.locator(".ai-note")).not.toContainText("now comparing", { timeout: 150_000 });
   console.log("AI note:", await page.locator(".ai-note").innerText(), "| verdict:", await page.getByTestId("verdict").innerText(), await page.getByTestId("risk").innerText());

@@ -1,4 +1,4 @@
-import { Bank, Briefcase, ChartLineUp, Gift, HandCoins, Headset, Lightning, Package, Password, QrCode, Siren, WarningOctagon, type Icon } from "@phosphor-icons/react";
+import { Bank, Briefcase, Bug, Buildings, ChartLineUp, CreditCard, Gift, HandCoins, Headset, HeartBreak, Lightning, Package, Password, QrCode, Receipt, RoadHorizon, Siren, UsersThree, WarningOctagon, type Icon } from "@phosphor-icons/react";
 import type { ScamType } from "../engine/types";
 
 const MAP: Record<ScamType, Icon> = {
@@ -14,6 +14,13 @@ const MAP: Record<ScamType, Icon> = {
   "customer-care": Headset,
   otp: Password,
   sextortion: WarningOctagon,
+  toll: RoadHorizon,
+  tax: Receipt,
+  family: UsersThree,
+  romance: HeartBreak,
+  "tech-support": Bug,
+  "gift-card": CreditCard,
+  invoice: Buildings,
 };
 
 /** A two-tone icon for each kind of scam, tinted with the theme's accent. */

@@ -18,7 +18,8 @@ function makeRound(seed: number) {
 /** "Spot the scam": practice on real-looking messages, with the red flags shown after each answer. */
 export function QuizPage() {
   const t = useT();
-  const hi = useStore().settings.lang === "hi";
+  const { settings } = useStore();
+  const hi = settings.lang === "hi";
   const [seed, setSeed] = useState(() => Date.now() % 100000);
   const items = useMemo(() => makeRound(seed), [seed]);
   const [i, setI] = useState(0);
@@ -43,7 +44,7 @@ export function QuizPage() {
     );
   }
   const item = items[i];
-  const a = analyze(item.text);
+  const a = analyze(item.text, "", settings.region);
   const correct = answer !== null && answer === item.scam;
   return (
     <div className="page quiz">

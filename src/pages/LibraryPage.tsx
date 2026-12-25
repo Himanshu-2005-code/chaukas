@@ -2,10 +2,15 @@ import { SCAMS } from "../data/scams";
 import { Link, navigate } from "../state/router";
 import { useStore, useT } from "../state/store";
 import { ScamIcon } from "../components/ScamIcon";
+import { REGIONS } from "../engine/regions";
 
 export function LibraryPage({ type }: { type?: string }) {
   const t = useT();
-  const hi = useStore().settings.lang === "hi";
+  const { settings } = useStore();
+  const hi = settings.lang === "hi";
+  const r = REGIONS[settings.region];
+  // Scams common in the user's region first.
+  const list = [...SCAMS].sort((a, b) => Number(!!b.regions?.includes(settings.region)) - Number(!!a.regions?.includes(settings.region)));
   const one = type ? SCAMS.find((s) => s.type === type) : undefined;
   if (one) {
     return (
@@ -52,15 +57,16 @@ export function LibraryPage({ type }: { type?: string }) {
   return (
     <div className="page">
       <h1>{t("Scam library", "ठगी की जानकारी")}</h1>
-      <p className="lead">{t("The scams Indians get most, how they work, and what to do.", "भारत में सबसे आम ठगी, ये कैसे होती हैं और क्या करें।")}</p>
+      <p className="lead">{t(`${SCAMS.length} scams people get most, how they work and what to do. Common in ${r.name} first.`, `सबसे आम ${SCAMS.length} ठगी, ये कैसे होती हैं और क्या करें।`)}</p>
       <div className="grid">
-        {SCAMS.map((s) => (
+        {list.map((s) => (
           <Link key={s.type} to={`/library/${s.type}`} className="card tile">
             <span className="tile-icon">
               <ScamIcon type={s.type} size={34} />
             </span>
             <strong>{hi ? s.nameHi : s.name}</strong>
             <span className="muted">{s.signs[0]}</span>
+            {s.regions?.includes(settings.region) && <span className="tile-tag">{t(`Common in ${r.name}`, `${r.nameHi} में आम`)}</span>}
           </Link>
         ))}
       </div>

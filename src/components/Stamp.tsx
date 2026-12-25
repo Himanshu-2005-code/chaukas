@@ -1,4 +1,5 @@
 import type { Verdict } from "../engine/types";
+import { useStore } from "../state/store";
 
 const WORDS: Record<Verdict, { en: string; hi: string }> = {
   scam: { en: "SCAM", hi: "ठगी" },
@@ -13,7 +14,9 @@ const WORDS: Record<Verdict, { en: string; hi: string }> = {
 export function Stamp({ verdict, lang, size = "lg", animate = true }: { verdict: Verdict; lang: "en" | "hi"; size?: "sm" | "lg"; animate?: boolean }) {
   const w = WORDS[verdict];
   const main = lang === "hi" ? w.hi : w.en;
-  const sub = lang === "hi" ? w.en : w.hi;
+  const { settings } = useStore();
+  // The second language line only where it helps: Hindi readers, or India.
+  const sub = lang === "hi" ? w.en : settings.region === "IN" ? w.hi : "";
   return (
     <div className={`stamp stamp-${verdict} stamp-${size} ${animate ? "stamp-animate" : ""}`} aria-hidden="true">
       <svg width="0" height="0" style={{ position: "absolute" }}>
@@ -25,7 +28,7 @@ export function Stamp({ verdict, lang, size = "lg", animate = true }: { verdict:
       </svg>
       <div className="stamp-inner">
         <span className="stamp-main">{main}</span>
-        <span className="stamp-sub">{sub}</span>
+        {sub && <span className="stamp-sub">{sub}</span>}
       </div>
     </div>
   );

@@ -1,48 +1,68 @@
 import { useSyncExternalStore } from "react";
-import type { Verdict } from "../engine/types";
+import type { CheckKind, RegionId, Verdict } from "../engine/types";
+import { detectRegion } from "../engine/regions";
 
 export type Lang = "en" | "hi";
-export type Theme = "auto" | "stamp" | "raat" | "akhbaar" | "rangoli" | "neon";
+export type Theme = "auto" | "ink" | "night" | "print" | "festival" | "neon";
+export type TextSize = "normal" | "large" | "xl";
+export type Motion = "full" | "reduced" | "off";
+export type LookupPref = "ask" | "always" | "never";
 
 export interface Settings {
   lang: Lang;
   theme: Theme;
+  region: RegionId;
   ai: boolean;
-  bigText: boolean;
+  textSize: TextSize;
+  motion: Motion;
+  scene3d: boolean;
+  intro: boolean;
+  lookup: LookupPref;
+  voiceRate: number;
   history: boolean;
 }
 
 export interface HistoryItem {
   id: string;
   at: number;
+  kind: CheckKind;
   text: string;
   sender: string;
   verdict: Verdict;
   risk: number;
 }
 
-const KEY = "chaukas.v1";
+const KEY = "unbait.v1";
+const OLD_KEY = "chaukas.v1";
 interface State {
   settings: Settings;
   history: HistoryItem[];
 }
-const DEFAULTS: State = {
-  settings: { lang: "en", theme: "auto", ai: true, bigText: false, history: true },
-  history: [],
-};
+function defaults(): State {
+  return {
+    settings: { lang: "en", theme: "auto", region: detectRegion(), ai: true, textSize: "normal", motion: "full", scene3d: true, intro: true, lookup: "ask", voiceRate: 0.92, history: true },
+    history: [],
+  };
+}
+
+const OLD_THEMES: Record<string, Theme> = { stamp: "ink", raat: "night", akhbaar: "print", rangoli: "festival", system: "auto", light: "ink", dark: "night" };
 
 function load(): State {
+  const d = defaults();
   try {
-    const raw = localStorage.getItem(KEY);
-    if (!raw) return DEFAULTS;
-    const parsed = JSON.parse(raw) as Partial<State>;
-    const settings = { ...DEFAULTS.settings, ...parsed.settings };
-    // Older versions stored system / light / dark.
-    const old: Record<string, Theme> = { system: "auto", light: "stamp", dark: "raat" };
-    if (old[settings.theme as string]) settings.theme = old[settings.theme as string];
-    return { settings, history: parsed.history ?? [] };
+    const raw = localStorage.getItem(KEY) ?? localStorage.getItem(OLD_KEY);
+    if (!raw) return d;
+    const parsed = JSON.parse(raw) as Partial<State> & { settings?: Partial<Settings> & { bigText?: boolean } };
+    const settings = { ...d.settings, ...parsed.settings } as Settings & { bigText?: boolean };
+    if (OLD_THEMES[settings.theme as string]) settings.theme = OLD_THEMES[settings.theme as string];
+    if (settings.bigText) settings.textSize = "large";
+    delete settings.bigText;
+    // Chaukas users were in India.
+    if (!localStorage.getItem(KEY) && localStorage.getItem(OLD_KEY)) settings.region = "IN";
+    const history = (parsed.history ?? []).map((h) => ({ ...h, kind: (h as HistoryItem).kind ?? "message" }));
+    return { settings, history };
   } catch {
-    return DEFAULTS;
+    return d;
   }
 }
 
@@ -72,7 +92,7 @@ export function setSettings(patch: Partial<Settings>) {
 export function addHistory(item: Omit<HistoryItem, "id" | "at">) {
   if (!state.settings.history) return;
   const dup = state.history[0];
-  if (dup && dup.text === item.text && dup.sender === item.sender) {
+  if (dup && dup.text === item.text && dup.sender === item.sender && dup.kind === item.kind) {
     state = { ...state, history: [{ ...dup, verdict: item.verdict, risk: item.risk }, ...state.history.slice(1)] };
   } else {
     const entry = { ...item, id: Math.random().toString(36).slice(2, 10), at: Date.now() };
@@ -83,6 +103,23 @@ export function addHistory(item: Omit<HistoryItem, "id" | "at">) {
 export function clearHistory() {
   state = { ...state, history: [] };
   save();
+}
+export function resetAll() {
+  state = defaults();
+  save();
+}
+
+/** Motion the user wants, combined with the system's reduce-motion setting. */
+export function motionLevel(s: Settings = state.settings): Motion {
+  let reduce = false;
+  try {
+    reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  } catch {
+    /* ignore */
+  }
+  if (s.motion === "off") return "off";
+  if (reduce || s.motion === "reduced") return "reduced";
+  return "full";
 }
 
 /** Pick the English or Hindi string for the current language. */

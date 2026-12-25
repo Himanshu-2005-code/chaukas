@@ -3,27 +3,38 @@ import { Logo } from "./Logo";
 import { Stamp } from "./Stamp";
 
 /**
- * Opening: a scam message arrives, the watchful eye opens, and the message
- * is stamped. Plays once per visit (each time the app is opened). Tap to skip.
+ * Opening: a scam text dangles on a hook like bait, gets stamped SCAM, the
+ * line snaps and the bait drops away, leaving the Unbait wordmark.
+ * Plays each time the app is opened. Tap or press any key to skip.
  */
 export function Intro({ onDone, lang }: { onDone: () => void; lang: "en" | "hi" }) {
   useEffect(() => {
-    const id = setTimeout(onDone, 2700);
-    return () => clearTimeout(id);
+    const id = setTimeout(onDone, 2900);
+    const key = () => onDone();
+    addEventListener("keydown", key);
+    return () => (clearTimeout(id), removeEventListener("keydown", key));
   }, [onDone]);
   return (
-    <div className="intro" onClick={onDone} role="presentation">
+    <div className="intro" onClick={onDone} role="presentation" data-testid="intro">
       <div className="intro-stage" aria-hidden="true">
-        <div className="intro-msg">
-          <span>{lang === "hi" ? "आपका KYC आज बंद हो जाएगा। तुरंत इस लिंक पर अपडेट करें…" : "Your KYC expires today. Update now at this link or your account will be blocked…"}</span>
-          <div className="intro-stamp">
-            <Stamp verdict="scam" lang={lang} />
+        <div className="intro-rig">
+          <span className="intro-line" />
+          <svg className="intro-hook" width="70" height="96" viewBox="0 0 70 96">
+            <circle cx="22" cy="8" r="6" fill="none" stroke="currentColor" strokeWidth="5" />
+            <path d="M22 14v50a16 16 0 0 0 32 0V50" fill="none" stroke="currentColor" strokeWidth="6.5" strokeLinecap="round" />
+            <path d="M54 50l-8 8" stroke="currentColor" strokeWidth="6.5" strokeLinecap="round" />
+          </svg>
+          <div className="intro-msg">
+            <span>{lang === "hi" ? "आपका पार्सल रुका है। $1.99 फ़ीस भरें: usps-redeliver.top" : "Your parcel is on hold. Pay the $1.99 fee: usps-redeliver.top"}</span>
+            <div className="intro-stamp">
+              <Stamp verdict="scam" lang={lang} />
+            </div>
           </div>
         </div>
         <div className="intro-mark">
-          <Logo size={72} />
-          <p className="intro-word">{lang === "hi" ? "चौकस" : "Chaukas"}</p>
-          <p className="intro-tag">{lang === "hi" ? "भेजने से पहले, जाँचें।" : "Check before you click."}</p>
+          <Logo size={76} />
+          <p className="intro-word">Unbait</p>
+          <p className="intro-tag">{lang === "hi" ? "फँसने से पहले जाँचें।" : "Check it before you bite."}</p>
         </div>
       </div>
       <button className="intro-skip" onClick={onDone}>

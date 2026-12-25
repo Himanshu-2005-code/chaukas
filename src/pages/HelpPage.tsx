@@ -1,43 +1,48 @@
-import { useT } from "../state/store";
+import { Phone } from "@phosphor-icons/react";
+import { REGIONS } from "../engine/regions";
+import { useStore, useT } from "../state/store";
+import { Steps } from "./ResultPage";
 
-/** Who to contact. Facts checked against MHA/I4C and DoT (Sanchar Saathi) pages, Dec 2026. */
-export function HelpPage() {
+/** Who to contact, for the user's region. Facts checked against each authority's site, Dec 2026. */
+export function HelpPage({ onRegion }: { onRegion: () => void }) {
   const t = useT();
+  const { settings } = useStore();
+  const hi = settings.lang === "hi";
+  const r = REGIONS[settings.region];
   return (
     <div className="page">
       <h1>{t("Get help", "मदद लें")}</h1>
+      <button className="region-line" onClick={onRegion}>
+        <span aria-hidden="true">{r.flag}</span> {t(`Help for ${r.name}`, `${r.nameHi} के लिए मदद`)} <span className="region-change">{t("Change", "बदलें")}</span>
+      </button>
       <div className="card emergency">
         <h2>{t("Lost money? Act within the first hour.", "पैसे गए? पहले घंटे में कदम उठाएँ।")}</h2>
-        <a className="call" href="tel:1930">
-          📞 1930
-        </a>
-        <p>{t("1930 is the national cyber fraud helpline. Fast reports give banks the best chance to freeze the money.", "1930 राष्ट्रीय साइबर फ्रॉड हेल्पलाइन है। जल्दी शिकायत से बैंक पैसा रोक सकते हैं।")}</p>
-        <a className="btn" href="https://cybercrime.gov.in/" target="_blank" rel="noreferrer">
-          {t("Report at cybercrime.gov.in", "cybercrime.gov.in पर शिकायत करें")}
-        </a>
+        {r.hotline.tel && (
+          <a className="call" href={`tel:${r.hotline.tel}`}>
+            <Phone size={26} weight="fill" aria-hidden="true" /> {r.hotline.label}
+          </a>
+        )}
+        <Steps steps={r.lost} hi={hi} />
       </div>
       <div className="two">
         <div className="card">
-          <h3>{t("No money lost? Report the number", "पैसे नहीं गए? नंबर की शिकायत करें")}</h3>
-          <p>{t("Chakshu on Sanchar Saathi takes reports of suspected fraud calls, SMS and WhatsApp messages, so the numbers can be checked and blocked.", "संचार साथी पर चक्षु में संदिग्ध कॉल, SMS और WhatsApp की शिकायत करें ताकि नंबर बंद हो सकें।")}</p>
-          <a className="btn" href="https://sancharsaathi.gov.in/sfc/" target="_blank" rel="noreferrer">
-            {t("Open Chakshu", "चक्षु खोलें")}
-          </a>
+          <h3>{t("No money lost? Report and block", "पैसे नहीं गए? रिपोर्ट करें और ब्लॉक करें")}</h3>
+          <Steps steps={r.notLost} hi={hi} />
         </div>
         <div className="card">
-          <h3>{t("Shared a card, UPI or bank detail?", "कार्ड, UPI या बैंक जानकारी दे दी?")}</h3>
-          <p>{t("Call your bank on the number printed on your card or in its official app, and block the card or UPI.", "कार्ड पर छपे नंबर या बैंक के ऐप से बैंक को कॉल करें और कार्ड या UPI बंद कराएँ।")}</p>
+          <h3>{t("Shared a card or bank detail?", "कार्ड या बैंक जानकारी दे दी?")}</h3>
+          <p>{t("Call your bank on the number printed on your card or in its official app, and block the card. Change the passwords of any account you signed in to.", "कार्ड पर छपे नंबर या बैंक के ऐप से बैंक को कॉल करें और कार्ड बंद कराएँ। जिन खातों में साइन इन किया, उनके पासवर्ड बदलें।")}</p>
+          <p className="muted small">{t(`In danger right now? Call ${r.emergency}.`, `अभी ख़तरा है? ${r.emergency} पर कॉल करें।`)}</p>
         </div>
       </div>
-      <h2>{t("Five rules that stop most scams", "पाँच नियम जो ज़्यादातर ठगी रोकते हैं")}</h2>
+      <h2>{t(`Rules that stop most scams in ${r.name}`, `${r.nameHi} में ज़्यादातर ठगी रोकने वाले नियम`)}</h2>
       <ol className="rules">
-        <li>{t("Never share an OTP, PIN, CVV or password. Nobody genuine asks.", "OTP, PIN, CVV या पासवर्ड कभी न बताएँ। कोई असली व्यक्ति नहीं माँगता।")}</li>
-        <li>{t("You never need a PIN or a QR scan to receive money.", "पैसे पाने के लिए PIN या QR की ज़रूरत नहीं होती।")}</li>
-        <li>{t("There is no “digital arrest”. Police don't arrest you on video calls.", "“डिजिटल अरेस्ट” जैसा कुछ नहीं होता। पुलिस वीडियो कॉल पर गिरफ़्तार नहीं करती।")}</li>
-        <li>{t("Don't install apps from links, or screen-sharing apps for strangers.", "लिंक से ऐप या अनजान के लिए स्क्रीन-शेयरिंग ऐप न डालें।")}</li>
-        <li>{t("Business SMS headers end in -S, -T, -G or -P. A bank warning from a 10-digit mobile number is fake.", "बिज़नेस SMS के नाम -S, -T, -G या -P पर खत्म होते हैं। 10 अंकों के मोबाइल नंबर से बैंक की चेतावनी नकली है।")}</li>
+        {r.rules.map((x) => (
+          <li key={x}>{x}</li>
+        ))}
+        <li>{t("Don't install apps from links, or screen-sharing apps for a stranger.", "लिंक से ऐप या अनजान के लिए स्क्रीन-शेयरिंग ऐप न डालें।")}</li>
       </ol>
-      <p className="muted small">{t("Chaukas gives guidance, not a guarantee. When unsure, call the company on its official number.", "चौकस मार्गदर्शन देता है, गारंटी नहीं। संदेह हो तो कंपनी के आधिकारिक नंबर पर कॉल करें।")}</p>
+      <p className="muted small">{t("Unbait gives guidance, not a guarantee. When unsure, call the company on a number you find yourself.", "Unbait मार्गदर्शन देता है, गारंटी नहीं। संदेह हो तो कंपनी के आधिकारिक नंबर पर कॉल करें।")}</p>
     </div>
   );
 }

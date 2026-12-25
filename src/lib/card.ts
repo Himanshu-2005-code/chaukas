@@ -1,4 +1,5 @@
 import type { Analysis } from "../engine/types";
+import { REGIONS } from "../engine/regions";
 
 /**
  * Draw a shareable "scam alert" picture (1080×1350, the size WhatsApp and
@@ -65,13 +66,15 @@ export async function drawCard(a: Analysis, message: string, typeName: string | 
   g.fillStyle = "#3d3bbf";
   g.fillRect(0, H - 210, W, 210);
   g.fillStyle = "#fff";
-  const foot = hi ? "OTP/PIN कभी न बताएँ · पैसे गए? 1930" : "Never share OTP/PIN · Money lost? Call 1930";
+  const r = REGIONS[a.region];
+  const help = a.region === "IN" ? "1930" : r.hotline.tel ? r.hotline.label.replace(/^.*?(\d[\d ]+)$/, "$1") : "your bank";
+  const foot = hi ? `OTP/PIN कभी न बताएँ · पैसे गए? ${help}` : `Never share a code or PIN · Money lost? Call ${help}`;
   let size = 46;
   do g.font = font(900, size--);
   while (g.measureText(foot).width > W - 140 && size > 24);
   g.fillText(foot, 70, H - 125);
   g.font = font(500, 34);
-  g.fillText(hi ? "चौकस से जाँचा · chaukas-scam-checker.vercel.app" : "Checked with Chaukas · chaukas-scam-checker.vercel.app", 70, H - 65);
+  g.fillText(hi ? "Unbait से जाँचा · unbait.vercel.app" : "Checked with Unbait · unbait.vercel.app", 70, H - 65);
 
   return new Promise((r) => c.toBlob((b) => r(b), "image/png"));
 }
