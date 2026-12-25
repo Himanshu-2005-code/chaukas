@@ -4,7 +4,7 @@
 
 **Is it bait?** Scams don't only come by text any more. They come as fake toll texts, spoofed e-mails, look-alike links, QR stickers on parking meters and missed calls from numbers that charge you to call back. Unbait checks all of them in one place. It tells you, in plain words, whether something looks like a scam, **which words gave it away**, and **exactly who to call where you live**. The message is checked on your device and never uploaded.
 
-**Live app:** https://unbait.vercel.app · Built for **ForgeHacks December 2026**, track **AI + Cybersecurity**.
+**Live app:** https://unbait-app.vercel.app · Built for **ForgeHacks December 2026**, track **AI + Cybersecurity**.
 
 | Home | Link with live lookup | Spoofed e-mail | QR code |
 |---|---|---|---|

@@ -19,6 +19,6 @@ export function buildWarning(a: Analysis, name?: string, nameHi?: string) {
       "OTP/PIN कभी न बताएँ। पैसे गए हों तो 1930 पर कॉल करें।",
     );
   }
-  lines.push("", "Checked with Unbait · unbait.vercel.app");
+  lines.push("", "Checked with Unbait · unbait-app.vercel.app");
   return lines.filter((l, i, arr) => l || arr[i - 1]).join("\n");
 }

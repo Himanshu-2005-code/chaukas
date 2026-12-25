@@ -26,7 +26,7 @@ export async function reportText(a: Analysis, message: string, sender: string, i
   const r = REGIONS[a.region];
   const hash = await sha256(message);
   const L: string[] = [];
-  L.push("SCAM EVIDENCE REPORT", `Prepared ${new Date().toLocaleString()} with Unbait (unbait.vercel.app)`, `Region: ${r.name}`, "");
+  L.push("SCAM EVIDENCE REPORT", `Prepared ${new Date().toLocaleString()} with Unbait (unbait-app.vercel.app)`, `Region: ${r.name}`, "");
   L.push("WHAT HAPPENED");
   if (inc.when) L.push(`When: ${inc.when}`);
   if (inc.channel) L.push(`How they contacted me: ${inc.channel}`);
@@ -208,7 +208,7 @@ export async function reportPdf(a: Analysis, message: string, sender: string, in
     doc.setFont("helvetica", "normal");
     doc.setFontSize(8);
     doc.setTextColor(120, 128, 150);
-    doc.text(`Made with Unbait (unbait.vercel.app). Automated guidance, not legal proof. Page ${i} of ${pages}`, M, H - 24);
+    doc.text(`Made with Unbait (unbait-app.vercel.app). Automated guidance, not legal proof. Page ${i} of ${pages}`, M, H - 24);
   }
   return doc.output("blob");
 }

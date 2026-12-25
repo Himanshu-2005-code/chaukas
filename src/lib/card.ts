@@ -74,7 +74,7 @@ export async function drawCard(a: Analysis, message: string, typeName: string | 
   while (g.measureText(foot).width > W - 140 && size > 24);
   g.fillText(foot, 70, H - 125);
   g.font = font(500, 34);
-  g.fillText(hi ? "Unbait से जाँचा · unbait.vercel.app" : "Checked with Unbait · unbait.vercel.app", 70, H - 65);
+  g.fillText(hi ? "Unbait से जाँचा · unbait-app.vercel.app" : "Checked with Unbait · unbait-app.vercel.app", 70, H - 65);
 
   return new Promise((r) => c.toBlob((b) => r(b), "image/png"));
 }

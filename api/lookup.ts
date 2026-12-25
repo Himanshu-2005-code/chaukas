@@ -7,7 +7,7 @@ import { getDomain } from "tldts";
  * Nothing is stored.
  */
 
-const UA = "UnbaitLinkCheck/1.0 (+https://unbait.vercel.app; scam checker)";
+const UA = "UnbaitLinkCheck/1.0 (+https://unbait-app.vercel.app; scam checker)";
 const T = (ms: number) => AbortSignal.timeout(ms);
 
 function privateIp(ip: string): boolean {

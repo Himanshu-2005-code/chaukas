@@ -2,7 +2,7 @@ import { useState } from "react";
 import { REGIONS } from "../engine/regions";
 import { useStore, useT } from "../state/store";
 
-const SITE = "https://unbait.vercel.app";
+const SITE = "https://unbait-app.vercel.app";
 
 /** Set Unbait up for a parent: a link that opens it in their language, with big text, for their region. */
 export function FamilyPage() {
