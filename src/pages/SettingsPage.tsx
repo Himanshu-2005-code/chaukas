@@ -1,3 +1,4 @@
+import { LANGS } from "../i18n";
 import { Link } from "../state/router";
 import { clearHistory, resetAll, setSettings, useStore, useT, type LookupPref, type Motion, type TextSize } from "../state/store";
 import { ThemeGrid } from "../components/ThemePicker";
@@ -36,7 +37,7 @@ export function SettingsPage() {
 
       <h2>{t("Reading and language", "पढ़ना और भाषा")}</h2>
       <div className="card settings">
-        <Row label={t("Language", "भाषा")}>{seg(settings.lang, [["en", "English"], ["hi", "हिन्दी"]], (v) => setSettings({ lang: v }), t("Language", "भाषा"))}</Row>
+        <Row label={t("Language", "भाषा")}>{seg(settings.lang, LANGS, (v) => setSettings({ lang: v }), t("Language", "भाषा"))}</Row>
         <Row label={t("Text size", "अक्षर का आकार")}>
           {seg<TextSize>(settings.textSize, [["normal", t("Normal", "सामान्य")], ["large", t("Large", "बड़ा")], ["xl", t("Extra large", "बहुत बड़ा")]], (v) => setSettings({ textSize: v }), t("Text size", "अक्षर का आकार"))}
         </Row>

@@ -1,3 +1,4 @@
+import { tr, type Lang } from "../i18n";
 import { useEffect } from "react";
 import { Logo } from "./Logo";
 import { Stamp } from "./Stamp";
@@ -7,7 +8,7 @@ import { Stamp } from "./Stamp";
  * line snaps and the bait drops away, leaving the Unbait wordmark.
  * Plays each time the app is opened. Tap or press any key to skip.
  */
-export function Intro({ onDone, lang }: { onDone: () => void; lang: "en" | "hi" }) {
+export function Intro({ onDone, lang }: { onDone: () => void; lang: Lang }) {
   useEffect(() => {
     const id = setTimeout(onDone, 2900);
     const key = () => onDone();
@@ -34,11 +35,11 @@ export function Intro({ onDone, lang }: { onDone: () => void; lang: "en" | "hi" 
         <div className="intro-mark">
           <Logo size={76} />
           <p className="intro-word">Unbait</p>
-          <p className="intro-tag">{lang === "hi" ? "फँसने से पहले जाँचें।" : "Check it before you bite."}</p>
+          <p className="intro-tag">{tr(lang, "Check it before you bite.", "फँसने से पहले जाँचें।")}</p>
         </div>
       </div>
       <button className="intro-skip" onClick={onDone}>
-        {lang === "hi" ? "छोड़ें" : "Skip"}
+        {tr(lang, "Skip", "छोड़ें")}
       </button>
     </div>
   );

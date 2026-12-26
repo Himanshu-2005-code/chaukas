@@ -30,7 +30,6 @@ export function CallPage() {
   const t = useT();
   const { settings } = useStore();
   const region = REGIONS[settings.region];
-  const hi = settings.lang === "hi";
   const Rec = useMemo(() => getRecognizer(), []);
   const [listening, setListening] = useState(false);
   const [finalText, setFinalText] = useState("");
@@ -136,7 +135,7 @@ export function CallPage() {
           <h2>{verdict.head}</h2>
           {top ? (
             <p className="call-say">
-              <strong>{hi ? top.titleHi : top.title}.</strong> {hi ? top.sayHi : top.say}
+              <strong>{t(top.title, top.titleHi)}.</strong> {t(top.say, top.sayHi)}
             </p>
           ) : (
             <p className="call-say">{t("A real bank, office or relative will never mind if you hang up and call them back.", "असली बैंक, दफ़्तर या रिश्तेदार को फ़ोन काटकर वापस कॉल करने से कोई दिक़्क़त नहीं होगी।")}</p>
@@ -187,7 +186,7 @@ export function CallPage() {
               checked={ticked.includes(c.id)}
               onChange={(e) => setTicked((x) => (e.target.checked ? [...x, c.id] : x.filter((y) => y !== c.id)))}
             />
-            {hi ? c.titleHi : c.title}
+            {t(c.title, c.titleHi)}
           </label>
         ))}
       </fieldset>
@@ -198,9 +197,9 @@ export function CallPage() {
           <ul className="call-hits">
             {state.hits.map((h) => (
               <li key={h.id}>
-                <strong>{hi ? h.titleHi : h.title}</strong>
+                <strong>{t(h.title, h.titleHi)}</strong>
                 {h.heard && <q>{h.heard}</q>}
-                <span>{hi ? h.sayHi : h.say}</span>
+                <span>{t(h.say, h.sayHi)}</span>
               </li>
             ))}
           </ul>

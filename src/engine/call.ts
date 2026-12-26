@@ -187,7 +187,7 @@ export function coachCall(transcript: string, ticked: string[] = []): CallState 
   }
   // The message rules catch the same tricks in other words.
   const flags: Flag[] = transcript.trim() ? findFlags(transcript) : [];
-  const overlap: Record<string, string> = { "asks-secret": "call-code", "remote-app": "call-app", "gift-card": "call-move-money", secrecy: "call-stay" };
+  const overlap: Record<string, string> = { "asks-secret": "call-code", "remote-app": "call-app", "gift-card": "call-move-money", secrecy: "call-stay", "authority-threat": "call-arrest", "safe-account": "call-move-money" };
   for (const f of flags) {
     if (overlap[f.id] && seen.has(overlap[f.id])) continue;
     if (f.weight < 0.3) continue;

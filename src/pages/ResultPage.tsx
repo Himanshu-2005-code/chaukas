@@ -54,9 +54,10 @@ export function ResultPage() {
   const r = REGIONS[a.region];
   const info = a.type ? SCAMS.find((s) => s.type === a.type) : undefined;
   const noun = { message: t("message", "संदेश"), email: t("e-mail", "ईमेल"), link: t("link", "लिंक"), qr: t("QR code", "QR कोड"), phone: t("number", "नंबर") }[kind];
+  const nounEn = { message: "message", email: "e-mail", link: "link", qr: "QR code", phone: "number" }[kind];
   const headline = {
-    scam: t(`This ${noun} is likely a scam`, `यह ${noun} ठगी लगता है`),
-    careful: t(`Be careful with this ${noun}`, `इस ${noun} में सावधान रहें`),
+    scam: t(`This ${nounEn} is likely a scam`, `यह ${noun} ठगी लगता है`),
+    careful: t(`Be careful with this ${nounEn}`, `इस ${noun} में सावधान रहें`),
     safe: t("No red flags found", "कोई ख़तरे का संकेत नहीं"),
   }[a.verdict];
   const advice = {
@@ -172,7 +173,7 @@ export function ResultPage() {
               <ul className="flag-list">
                 {a.flags.map((f) => (
                   <li key={f.id} className={f.weight >= 0.7 ? "strong" : f.weight >= 0.45 ? "mid" : "weak"}>
-                    <strong>{hi ? f.titleHi : f.title}</strong>
+                    <strong>{t(f.title, f.titleHi)}</strong>
                     <p>{hi ? f.whyHi : f.why}</p>
                   </li>
                 ))}

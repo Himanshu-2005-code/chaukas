@@ -22,6 +22,7 @@ import { FeedPage } from "./pages/FeedPage";
 import { ExtensionPage } from "./pages/ExtensionPage";
 import { Intro } from "./components/Intro";
 import { Logo } from "./components/Logo";
+import { LANGS, isRtl, type Lang } from "./i18n";
 
 function shouldShowIntro() {
   try {
@@ -39,7 +40,7 @@ let familyWelcome = false;
 try {
   const q = new URLSearchParams(location.search);
   if (q.get("setup") === "family") {
-    const lang = q.get("lang") === "hi" ? "hi" : q.get("lang") === "en" ? "en" : undefined;
+    const lang = LANGS.find(([v]) => v === q.get("lang"))?.[0];
     const region = q.get("region")?.toUpperCase() as RegionId | undefined;
     setSettings({ textSize: "large", ...(lang ? { lang } : {}), ...(region && region in REGIONS ? { region } : {}) });
     familyWelcome = true;
@@ -82,6 +83,7 @@ export default function App() {
     root.classList.toggle("big", settings.textSize !== "normal");
     document.querySelector('meta[name="theme-color"]')?.setAttribute("content", getComputedStyle(root).getPropertyValue("--paper").trim() || "#eef1f6");
     root.lang = settings.lang;
+    root.dir = isRtl(settings.lang) ? "rtl" : "ltr";
   }, [skin, dark, settings]);
 
   const page = parts[0] ?? "";
@@ -115,9 +117,13 @@ export default function App() {
             <button className="pill-btn region-pill" onClick={() => setRegionOpen(true)} aria-label={t(`Region: ${region.name}. Change`, `क्षेत्र: ${region.nameHi}। बदलें`)}>
               <span aria-hidden="true">{region.flag}</span> {settings.region}
             </button>
-            <button className="pill-btn" onClick={() => setSettings({ lang: settings.lang === "en" ? "hi" : "en" })} title="Switch language" lang={settings.lang === "en" ? "hi" : "en"}>
-              {settings.lang === "en" ? "हिन्दी" : "English"}
-            </button>
+            <select className="pill-btn lang-select" value={settings.lang} onChange={(e) => setSettings({ lang: e.target.value as Lang })} aria-label="Language">
+              {LANGS.map(([v, l]) => (
+                <option key={v} value={v} lang={v}>
+                  {l}
+                </option>
+              ))}
+            </select>
             <button className="pill-btn round" aria-label={t("Choose a look", "रूप चुनें")} onClick={() => setPicker(true)}>
               <Palette size={20} weight="duotone" aria-hidden="true" />
             </button>

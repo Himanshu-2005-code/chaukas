@@ -784,3 +784,10 @@ select.big-input {
 .more-tools { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.5rem 0 1rem; }
 .more-tools a { padding: 0.5rem 0.9rem; border-radius: 999px; border: 1.5px solid var(--rule); background: var(--sheet); color: var(--ink); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
 .more-tools a:hover { border-color: var(--violet); }
+
+/* ---------- Languages ---------- */
+.lang-select { appearance: none; padding-inline: 0.8rem; cursor: pointer; font: inherit; }
+[dir="rtl"] .call-hits li, [dir="rtl"] .feed-preview, [dir="rtl"] .feed-list blockquote { border-left: 0; border-right: 4px solid var(--red); border-radius: 8px 0 0 8px; }
+[dir="rtl"] .feed-preview { border-right-color: var(--violet); }
+[dir="rtl"] .howto, [dir="rtl"] .steps, [dir="rtl"] .call-after ol, [dir="rtl"] .ext-features { padding-left: 0; padding-right: 1.3rem; }
+[dir="rtl"] body { font-family: "Noto Sans Arabic", "Segoe UI", Tahoma, system-ui, sans-serif; }

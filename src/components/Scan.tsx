@@ -1,3 +1,4 @@
+import { tr } from "../i18n";
 import { useEffect } from "react";
 import { useCheck } from "../state/check";
 import { useStore } from "../state/store";
@@ -40,7 +41,7 @@ export function Scan({ onDone }: { onDone: () => void }) {
 
   return (
     <div className="scan" role="status" aria-live="polite" onClick={onDone}>
-      <p className="scan-label">{settings.lang === "hi" ? "जाँच हो रही है…" : "Checking…"}</p>
+      <p className="scan-label">{tr(settings.lang, "Checking…", "जाँच हो रही है…")}</p>
       <div className="scan-bubble">
         <p>{parts}</p>
         <div className="beam" aria-hidden="true" />

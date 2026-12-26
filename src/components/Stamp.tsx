@@ -1,5 +1,6 @@
 import type { Verdict } from "../engine/types";
 import { useStore } from "../state/store";
+import { tr, type Lang } from "../i18n";
 
 const WORDS: Record<Verdict, { en: string; hi: string }> = {
   scam: { en: "SCAM", hi: "ठगी" },
@@ -11,9 +12,9 @@ const WORDS: Record<Verdict, { en: string; hi: string }> = {
  * A rubber-stamp verdict, like the inked office stamps on Indian forms.
  * The rough edge comes from an SVG turbulence filter, so it looks pressed, not printed.
  */
-export function Stamp({ verdict, lang, size = "lg", animate = true }: { verdict: Verdict; lang: "en" | "hi"; size?: "sm" | "lg"; animate?: boolean }) {
+export function Stamp({ verdict, lang, size = "lg", animate = true }: { verdict: Verdict; lang: Lang; size?: "sm" | "lg"; animate?: boolean }) {
   const w = WORDS[verdict];
-  const main = lang === "hi" ? w.hi : w.en;
+  const main = tr(lang, w.en, w.hi);
   const { settings } = useStore();
   // The second language line only where it helps: Hindi readers, or India.
   const sub = lang === "hi" ? w.en : settings.region === "IN" ? w.hi : "";

@@ -2,7 +2,8 @@ import { useSyncExternalStore } from "react";
 import type { CheckKind, RegionId, Verdict } from "../engine/types";
 import { detectRegion } from "../engine/regions";
 
-export type Lang = "en" | "hi";
+import { tr, type Lang } from "../i18n";
+export type { Lang };
 export type Theme = "auto" | "ink" | "night" | "print" | "festival" | "neon";
 export type TextSize = "normal" | "large" | "xl";
 export type Motion = "full" | "reduced" | "off";
@@ -122,8 +123,8 @@ export function motionLevel(s: Settings = state.settings): Motion {
   return "full";
 }
 
-/** Pick the English or Hindi string for the current language. */
+/** Pick the string for the current language (English and Hindi inline; others from the dictionaries). */
 export function useT() {
   const { settings } = useStore();
-  return (en: string, hi: string) => (settings.lang === "hi" ? hi : en);
+  return (en: string, hi: string) => tr(settings.lang, en, hi);
 }

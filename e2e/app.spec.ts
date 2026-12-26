@@ -36,7 +36,7 @@ test.describe("India", () => {
 
   test("works in Hindi", async ({ page }) => {
     await page.goto("/");
-    await page.getByRole("button", { name: "हिन्दी" }).click();
+    await page.getByRole("combobox", { name: "Language" }).selectOption("hi");
     await expect(page.getByRole("heading", { level: 1 })).toContainText("चारा");
     await page.getByRole("button", { name: /डिजिटल अरेस्ट/ }).click();
     await expect(page.getByTestId("verdict")).toContainText("ठगी लगता है");
@@ -213,6 +213,18 @@ test("why and family pages", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Why Unbait is different" })).toBeVisible();
   await page.goto("/#/family");
   await expect(page.getByRole("link", { name: "Send on WhatsApp" })).toHaveAttribute("href", /setup%3Dfamily/);
+});
+
+test("Spanish, French and Arabic interfaces, with right-to-left Arabic", async ({ page }) => {
+  await page.goto("/");
+  const pick = page.getByRole("combobox", { name: "Language" });
+  await pick.selectOption("es");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("¿Es un anzuelo?");
+  await pick.selectOption("fr");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Est-ce un appât ?");
+  await pick.selectOption("ar");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("هل هذا طُعم؟");
+  await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
 });
 
 test("call coach: typed words and ticks say hang up", async ({ page }) => {

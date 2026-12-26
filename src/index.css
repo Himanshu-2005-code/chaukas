@@ -101,10 +101,10 @@ button {
 }
 .skip {
   position: absolute;
-  left: -999px;
+  inset-inline-start: 8px;
+  top: -100px;
 }
 .skip:focus {
-  left: 8px;
   top: 8px;
   z-index: 60;
   background: var(--sheet);

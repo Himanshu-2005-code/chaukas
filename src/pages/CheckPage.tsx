@@ -128,7 +128,7 @@ export function CheckPage({ onRegion }: { onRegion: () => void }) {
       {scanning && <Scan onDone={() => (setScanning(false), navigate("/result"))} />}
       <section className="hero">
         <div className="hero-copy">
-          <h1 className="display">{hi ? "कहीं यह चारा तो नहीं?" : "Is it bait?"}</h1>
+          <h1 className="display">{t("Is it bait?", "कहीं यह चारा तो नहीं?")}</h1>
           <p className="lede">
             {t(
               "Check a message, e-mail, link, QR code or phone number before you bite. Unbait shows what's fake, why, and exactly what to do.",
