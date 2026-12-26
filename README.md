@@ -119,6 +119,13 @@ e2e/            Playwright tests
 - The EU has no single reporting service, so Unbait lists the main national ones.
 - The live lookup can't see pages that hide from automated visitors.
 
+## Credits and third-party components
+
+Built solo by Himanshu during ForgeHacks (first commit 23 Dec 2026, after the 19 Dec kickoff). Used as-is under their own licences:
+
+- **Models and services:** all-MiniLM-L6-v2 sentence-embedding model (Hugging Face, via Transformers.js); Tesseract.js and its English data; Have I Been Pwned Pwned Passwords API; RDAP (rdap.org), Cloudflare DNS-over-HTTPS; optional Google Safe Browsing.
+- **Libraries:** React, Vite, TypeScript, three.js and React Three Fiber, tldts, libphonenumber-js, jsQR, jsPDF, Phosphor Icons, Fontsource fonts (Bricolage Grotesque, Baloo 2, Hind, Martel), vite-plugin-pwa, Vitest, Playwright, axe-core, oxlint.
+
 ## Author
 
 Himanshu, IIIT Delhi. MIT licence.
