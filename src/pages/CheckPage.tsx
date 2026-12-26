@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import {
+  PhoneCall,
   Camera,
   ChatText,
   ClipboardText as ClipboardPaste,
@@ -139,6 +140,12 @@ export function CheckPage({ onRegion }: { onRegion: () => void }) {
             {t(`Checking with ${region.name} rules and helplines`, `${region.nameHi} के नियम और हेल्पलाइन`)} <span aria-hidden="true">{region.flag}</span>
             <span className="region-change">{t("Change", "बदलें")}</span>
           </button>
+          <Link to="/call" className="call-cta">
+            <PhoneCall size={22} weight="fill" aria-hidden="true" />
+            <span>
+              <strong>{t("On a call right now?", "अभी कॉल पर हैं?")}</strong> {t("Get live help while they talk", "बात करते समय तुरंत मदद लें")}
+            </span>
+          </Link>
         </div>
         <div className="hero-3d" aria-hidden="true">
           <Hero3D compact={typeof window !== "undefined" && innerWidth < 760} />
@@ -386,6 +393,8 @@ export function CheckPage({ onRegion }: { onRegion: () => void }) {
       <p className="more-links">
         <Link to="/why">{t("Why Unbait is different", "Unbait अलग क्यों है")}</Link>
         <Link to="/family">{t("Set it up for a parent", "माता-पिता के लिए सेट करें")}</Link>
+        <Link to="/feed">{t("Scams people are getting", "लोगों को आ रही ठगियाँ")}</Link>
+        <Link to="/extension">{t("Get the browser extension", "ब्राउज़र एक्सटेंशन लें")}</Link>
       </p>
       {camera && (
         <CameraScan

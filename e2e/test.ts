@@ -42,6 +42,7 @@ export const test = base.extend<{ region: string; theme: string }>({
       await route.fulfill({ status: 200, body: fs.readFileSync(file), headers: { "access-control-allow-origin": "*" } });
     });
     await page.route("**/api/lookup", (route) => route.fulfill({ json: LOOKUP }));
+    await page.route("**/api/feed**", (route) => route.fulfill({ json: { items: [] } }));
     await page.route("https://api.pwnedpasswords.com/range/**", (route) =>
       // SHA-1("password123") = CBFDAC6008F9CAB4083784CBD1874F76618D2A97
       route.fulfill({ body: "C6008F9CAB4083784CBD1874F76618D2A97:251682\nFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF:0\n" }),

@@ -215,12 +215,52 @@ test("why and family pages", async ({ page }) => {
   await expect(page.getByRole("link", { name: "Send on WhatsApp" })).toHaveAttribute("href", /setup%3Dfamily/);
 });
 
+test("call coach: typed words and ticks say hang up", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: /On a call right now/ }).click();
+  await expect(page.getByRole("heading", { level: 2, name: "Ready" })).toBeVisible();
+  await page.getByLabel("Or type what they said").fill("This is the bank fraud team. Please read me the code we just sent, and don't hang up.");
+  await expect(page.getByRole("heading", { level: 2, name: "Hang up now" })).toBeVisible();
+  await expect(page.locator(".call-say")).toContainText("They want a code");
+  await page.getByRole("button", { name: "Start over" }).click();
+  await page.getByLabel("Scare about your account").check();
+  await expect(page.getByRole("heading", { level: 2, name: "Be careful" })).toBeVisible();
+});
+
+test("community feed: share a scam after a preview, then see it in the feed", async ({ page }) => {
+  const stored: unknown[] = [];
+  await page.route("**/api/feed**", async (route) => {
+    const req = route.request();
+    if (req.method() === "POST") {
+      const body = req.postDataJSON();
+      const item = { id: "k1", text: body.text.replace(/\d{6,}/g, "[number]"), type: "kyc", region: body.region, risk: 92, count: 1, first: new Date().toISOString(), last: new Date().toISOString() };
+      stored.push(item);
+      return route.fulfill({ json: { item } });
+    }
+    return route.fulfill({ json: { items: stored } });
+  });
+  await page.goto("/");
+  await page.getByRole("button", { name: /KYC link/ }).click();
+  await expect(page.getByTestId("verdict")).toBeVisible();
+  await page.getByRole("button", { name: "Preview what's shared" }).click();
+  await expect(page.locator(".feed-preview")).not.toContainText(/\d{7,}/);
+  await page.getByRole("button", { name: "Share to the feed" }).click();
+  await expect(page.getByText("Others can now see this scam")).toBeVisible();
+  await page.getByRole("link", { name: "See the community feed" }).click();
+  await expect(page.locator(".feed-list li")).toHaveCount(1);
+});
+
+test("extension page offers the download", async ({ page }) => {
+  await page.goto("/#/extension");
+  await expect(page.getByRole("link", { name: /Download the extension/ })).toHaveAttribute("href", "/unbait-extension.zip");
+});
+
 for (const theme of ["ink", "night", "print", "festival", "neon"]) {
   test.describe(`accessibility in ${theme}`, () => {
     test.use({ theme, region: "US" });
     test(`no serious accessibility problems (${theme})`, async ({ page }) => {
       test.setTimeout(120_000);
-      for (const path of ["/", "result", "email", "report", "/#/library", "/#/quiz", "/#/help", "/#/settings", "/#/why", "/#/family", "/#/accuracy"]) {
+      for (const path of ["/", "result", "email", "report", "/#/library", "/#/quiz", "/#/help", "/#/settings", "/#/why", "/#/family", "/#/accuracy", "/#/call", "/#/feed", "/#/extension"]) {
         if (path === "result" || path === "report") {
           await page.goto("/");
           await page.getByRole("button", { name: /Unpaid toll/ }).click();

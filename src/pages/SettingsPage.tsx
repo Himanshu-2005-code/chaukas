@@ -1,3 +1,4 @@
+import { Link } from "../state/router";
 import { clearHistory, resetAll, setSettings, useStore, useT, type LookupPref, type Motion, type TextSize } from "../state/store";
 import { ThemeGrid } from "../components/ThemePicker";
 import { RegionGrid } from "../components/RegionPicker";
@@ -21,6 +22,13 @@ export function SettingsPage() {
   return (
     <div className="page">
       <h1>{t("Settings", "सेटिंग")}</h1>
+
+      <nav className="more-tools" aria-label={t("More tools", "और टूल")}>
+        <Link to="/call">{t("Live call coach", "लाइव कॉल कोच")}</Link>
+        <Link to="/feed">{t("Community scam feed", "कम्युनिटी स्कैम फ़ीड")}</Link>
+        <Link to="/extension">{t("Browser extension", "ब्राउज़र एक्सटेंशन")}</Link>
+        <Link to="/family">{t("Set up for a parent", "माता-पिता के लिए सेट करें")}</Link>
+      </nav>
 
       <h2>{t("Where you are", "आप कहाँ हैं")}</h2>
       <p className="muted small">{t("Sets the official websites, sender rules and helplines used in results.", "परिणामों में कौन-सी आधिकारिक साइटें और हेल्पलाइन दिखें।")}</p>

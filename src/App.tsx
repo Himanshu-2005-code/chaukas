@@ -17,6 +17,9 @@ import { AccuracyPage } from "./pages/AccuracyPage";
 import { SettingsPage } from "./pages/SettingsPage";
 import { WhyPage } from "./pages/WhyPage";
 import { FamilyPage } from "./pages/FamilyPage";
+import { CallPage } from "./pages/CallPage";
+import { FeedPage } from "./pages/FeedPage";
+import { ExtensionPage } from "./pages/ExtensionPage";
 import { Intro } from "./components/Intro";
 import { Logo } from "./components/Logo";
 
@@ -47,7 +50,7 @@ try {
   /* ignore */
 }
 
-const PAGES = ["", "result", "report", "library", "quiz", "help", "accuracy", "settings", "why", "family"];
+const PAGES = ["", "result", "report", "library", "quiz", "help", "accuracy", "settings", "why", "family", "call", "feed", "extension"];
 
 export default function App() {
   const { settings } = useStore();
@@ -140,6 +143,9 @@ export default function App() {
         {page === "settings" && <SettingsPage />}
         {page === "why" && <WhyPage />}
         {page === "family" && <FamilyPage />}
+        {page === "call" && <CallPage />}
+        {page === "feed" && <FeedPage />}
+        {page === "extension" && <ExtensionPage />}
         {!PAGES.includes(page) && (
           <div className="page">
             <h1>{t("Page not found", "पेज नहीं मिला")}</h1>
@@ -149,6 +155,9 @@ export default function App() {
         {!bare && (
           <footer className="foot">
             <Link to="/accuracy">{t("How accurate is it?", "कितना सही है?")}</Link>
+            <Link to="/feed">{t("Community feed", "कम्युनिटी फ़ीड")}</Link>
+            <Link to="/call">{t("Call coach", "कॉल कोच")}</Link>
+            <Link to="/extension">{t("Browser extension", "ब्राउज़र एक्सटेंशन")}</Link>
             <Link to="/why">{t("Why Unbait", "Unbait क्यों")}</Link>
             <a href="https://github.com/Himanshu-2005-code/chaukas" target="_blank" rel="noreferrer">
               GitHub

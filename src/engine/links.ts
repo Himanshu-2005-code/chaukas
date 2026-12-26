@@ -158,7 +158,7 @@ export function checkLink(raw: string, region: RegionId = "US"): LinkReport {
     score += 2;
     reasons.push(`It ends in “.${lastLabel}”, an ending that is cheap and common on scam sites.`);
   }
-  if (/\.(apk|exe|scr|msi|bat|cmd|js|vbs|jar|ipa|dmg|pkg|mobileconfig)(\?|$)/.test(path) || /\.apk$/.test(host)) {
+  if (/\.(apk|exe|scr|msi|bat|cmd|vbs|jar|ipa|dmg|pkg|mobileconfig)(\?|$)/.test(path) || /\.apk$/.test(host)) {
     score += 4;
     reasons.push("It downloads an app or program from outside the official app stores. These steal codes, passwords and money.");
   }

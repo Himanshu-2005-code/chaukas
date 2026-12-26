@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Unbait: scam checker",
+  "version": "1.0.0",
+  "description": "Check any text or link for scam signs before you click. Warns you when a link pretends to be a bank or brand. Runs on your device.",
+  "icons": { "16": "icon-48.png", "48": "icon-48.png", "128": "icon-128.png" },
+  "action": { "default_popup": "popup.html", "default_title": "Check with Unbait" },
+  "background": { "service_worker": "background.js" },
+  "permissions": ["contextMenus", "storage"],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ]
+}

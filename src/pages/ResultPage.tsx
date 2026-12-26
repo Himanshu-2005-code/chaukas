@@ -30,6 +30,7 @@ import { canSpeak, speak, spokenText, stopSpeaking } from "../lib/speak";
 import { drawCard } from "../lib/card";
 import { REGIONS, type Step } from "../engine/regions";
 import type { Analysis, LookupReport } from "../engine/types";
+import { ShareToFeed } from "../components/ShareToFeed";
 
 type Tab = "why" | "todo" | "details";
 
@@ -276,6 +277,8 @@ export function ResultPage() {
         )}
       </div>
       {note && <p className="hint center">{note}</p>}
+
+      {a.verdict !== "safe" && (kind === "message" || kind === "email") && <ShareToFeed text={text} region={a.region} />}
 
       <nav className="action-bar" aria-label={t("Actions", "कार्य")}>
         {canSpeak() && (
