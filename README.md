@@ -19,7 +19,25 @@
 | **Link** | Look-alikes (`paypa1.com`), decoys (`usps.com-trackwrd.top`), fake government sites for your region, short links, bare IPs, punycode, risky endings, app downloads. Then an optional **live lookup**: how old the domain is (RDAP), where the link really ends up after redirects, and whether the final page is a **sign-in page pretending to be a brand**. Only the link is sent, never the message. |
 | **QR code** | From a photo, screenshot or the camera, decoded on the device. Explains what scanning does: opens a website, makes a **UPI / PayNow / bank payment** (“it sends money; it can never receive it”), pays a crypto wallet, joins Wi-Fi, texts a premium number. Where you found it (a sticker on a meter, or sent by a “buyer”) changes the risk. |
 | **Phone number** | Country, kind of number (mobile, VoIP, premium-rate, personal forwarding), validity, “one-ring” callback countries, and what the caller claimed to be. Reminds that caller ID can be faked. |
+| **Live call** | The **call coach** listens on speakerphone (the browser's speech recognition) or lets you tick what the caller says, and tells you in real time when to hang up: a request for a code, “don't hang up”, “digital arrest” and police threats, remote-access apps, “safe accounts”, gift cards, a relative in trouble. Each warning comes with one line to say or do. |
 | **Password** | Strength estimated like an attacker guesses (common passwords, words, years, keyboard runs), plus a **breach check** with Have I Been Pwned's k-anonymity API: only 5 characters of the SHA-1 hash leave the device, with padding. Makes random 5-word passphrases. Passwords are never stored. |
+
+## Warn others: the community feed
+
+From any scam result you can add it to a shared feed so other people recognise it. You see the exact text first; names, phone, account and card numbers, codes, e-mail addresses and link paths are removed on your device, and removed again on the server. The server keeps it only if its own check sees real scam signs, and counts repeats of the same scam. It stores no account and no IP address (Vercel Blob, private store). The feed shows what's going around in your region first.
+
+## Browser extension
+
+`extension/` holds a Manifest V3 extension for Chrome, Edge, Brave and Opera, built from the same engine (`npm run build:ext` writes `public/unbait-extension.zip`, which the site offers at `/#/extension`):
+
+- **Fake-link warning:** clicking a link that pretends to be a bank, brand or government site opens a warning first.
+- **Right-click → Check with Unbait** for any selected text or link.
+- **Toolbar popup** to paste and check a message on the spot.
+- Everything runs inside the browser; the extension sends nothing. `npm run test:ext` loads it in Chromium and checks the warning and popup.
+
+## Five interface languages
+
+English, Hindi (हिन्दी), Spanish, French and Arabic (right-to-left). The main screens, verdicts, red-flag titles and the call coach are translated; deeper help pages fall back to English.
 
 ## Eight regions
 
@@ -66,12 +84,12 @@ The one miss is a Hinglish OTP request with no keyword, which is the AI's job. T
 
 ## Privacy
 
-Messages, e-mails, QR images and phone numbers are checked in the browser. Only two features use the internet, and only when you ask: the live link lookup sends the link alone, and the password breach check sends 5 characters of a hash. No account, no analytics, no ads.
+Messages, e-mails, QR images and phone numbers are checked in the browser. Only two features use the internet, and only when you ask: the live link lookup sends the link alone, the password breach check sends 5 characters of a hash, and the community feed receives a scam only when you press Share, after personal details are removed. The call coach uses your browser's speech recognition, which in some browsers runs on the browser maker's servers. No account, no analytics, no ads.
 
 ## Tests
 
-- **38 unit tests** (Vitest): rules in several languages, link look-alikes and decoys in every region, sender labels, e-mail parsing and spoofing, QR payloads (UPI, EMV, crypto), phone numbers, password strength, region data, the held-out set (≥95%, zero false alarms).
-- **27 browser tests** (Playwright): every check type end to end, region switching, the evidence PDF and text, share card, settings, Hindi, family link, phone layout without sideways scrolling, and **axe accessibility checks on 11 screens in all 5 looks**.
+- **47 unit tests** (Vitest): rules in several languages, link look-alikes and decoys in every region, sender labels, e-mail parsing and spoofing, QR payloads (UPI, EMV, crypto), phone numbers, password strength, region data, the held-out set (≥95%, zero false alarms).
+- **31 browser tests** (Playwright): every check type end to end, the call coach, sharing to the community feed, Spanish/French/Arabic, region switching, the evidence PDF and text, share card, settings, Hindi, family link, phone layout without sideways scrolling, and **axe accessibility checks on 14 screens in all 5 looks**.
 
 ## Run it
 
@@ -81,6 +99,8 @@ npm run dev          # app on http://localhost:5173 (the live lookup needs `verc
 npm test             # unit tests
 npm run build && PW_CHROME=$(which google-chrome) npx playwright test
 ```
+
+The community feed needs a Vercel Blob store (`BLOB_READ_WRITE_TOKEN`); without it the feed says it is off. `npm run build:api` rebuilds `api/_lib/engine.js`, the engine bundle the feed function uses.
 
 Optional: set `GOOGLE_SAFE_BROWSING_KEY` in Vercel to add Safe Browsing to the live lookup.
 
@@ -123,8 +143,8 @@ e2e/            Playwright tests
 
 Built solo by Himanshu during ForgeHacks (first commit 23 Dec 2026, after the 19 Dec kickoff). Used as-is under their own licences:
 
-- **Models and services:** all-MiniLM-L6-v2 sentence-embedding model (Hugging Face, via Transformers.js); Tesseract.js and its English data; Have I Been Pwned Pwned Passwords API; RDAP (rdap.org), Cloudflare DNS-over-HTTPS; optional Google Safe Browsing.
-- **Libraries:** React, Vite, TypeScript, three.js and React Three Fiber, tldts, libphonenumber-js, jsQR, jsPDF, Phosphor Icons, Fontsource fonts (Bricolage Grotesque, Baloo 2, Hind, Martel), vite-plugin-pwa, Vitest, Playwright, axe-core, oxlint.
+- **Models and services:** all-MiniLM-L6-v2 sentence-embedding model (Hugging Face, via Transformers.js); Tesseract.js and its English data; Have I Been Pwned Pwned Passwords API; RDAP (rdap.org), Cloudflare DNS-over-HTTPS; optional Google Safe Browsing; Vercel Blob (community feed storage); the browser's Web Speech API (call coach).
+- **Libraries:** React, Vite, TypeScript, three.js and React Three Fiber, tldts, libphonenumber-js, jsQR, jsPDF, Phosphor Icons, Fontsource fonts (Bricolage Grotesque, Baloo 2, Hind, Martel), vite-plugin-pwa, @vercel/blob, esbuild (extension build), Vitest, Playwright, axe-core, oxlint.
 
 ## Author
 
